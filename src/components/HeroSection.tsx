@@ -48,7 +48,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
     >
       {/* 100vh Serene Misty Himalayan Stage */}
       <div className="relative min-h-screen flex flex-col justify-between pt-20 sm:pt-24 overflow-hidden">
-        {/* High-Contrast Himalayan Peaks & Dehradun Foothills Backdrop */}
+        {/* Balanced Atmospheric Himalayan Peaks & Dehradun Foothills */}
         <motion.div
           style={{ y: bgY }}
           aria-hidden="true"
@@ -57,24 +57,24 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           <img
             src="/images/dehradun-hero.jpg"
             alt="Dehradun and Mussoorie Himalayan foothills in morning mist"
-            className="w-full h-full object-cover object-center contrast-[1.12] saturate-[1.08] brightness-[0.98]"
+            className="w-full h-full object-cover object-center contrast-[1.05] saturate-[0.92] brightness-[1.01]"
           />
-          {/* Subtle top-sky gradient only so mountains stay crisp and vivid */}
-          <div className="absolute inset-0 bg-gradient-to-b from-[#DCE6F3]/35 via-transparent to-transparent" />
-          {/* Gentle upper-corner sky halos behind serif headlines */}
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_38%_42%_at_16%_34%,rgba(244,248,255,0.45)_0%,rgba(244,248,255,0)_100%)]" />
-          <div className="absolute inset-0 bg-[radial-gradient(ellipse_34%_38%_at_84%_34%,rgba(244,248,255,0.4)_0%,rgba(244,248,255,0)_100%)]" />
+          {/* Balanced atmospheric veil: keeps snow peaks crisp while softening harsh contrast */}
+          <div className="absolute inset-0 bg-gradient-to-b from-[#DCE6F3]/52 via-[#E9F0F8]/22 to-[#F4F8FD]/55" />
+          {/* Editorial sky halos behind left & right headlines */}
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_44%_50%_at_16%_38%,rgba(244,248,255,0.62)_0%,rgba(244,248,255,0)_100%)]" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_40%_46%_at_84%_38%,rgba(244,248,255,0.56)_0%,rgba(244,248,255,0)_100%)]" />
         </motion.div>
 
-        {/* Subtle Low-Lying Valley Mist (keeps snow peaks & green ridges clear) */}
+        {/* Balanced Valley Mist (softens lower foothills without burying mountains) */}
         <motion.div
           aria-hidden="true"
           animate={{ x: ['-2%', '2%', '-2%'] }}
           transition={{ duration: 22, repeat: Infinity, ease: 'easeInOut' }}
-          className="pointer-events-none select-none absolute inset-x-[-10%] bottom-2 h-28 z-[6]"
+          className="pointer-events-none select-none absolute inset-x-[-10%] bottom-[4%] h-36 z-[6]"
         >
-          <div className="absolute left-[6%] bottom-2 w-[42%] h-24 rounded-full bg-white/40 blur-[45px]" />
-          <div className="absolute right-[8%] bottom-2 w-[42%] h-24 rounded-full bg-white/45 blur-[45px]" />
+          <div className="absolute left-[6%] bottom-3 w-[44%] h-28 rounded-full bg-white/55 blur-[48px]" />
+          <div className="absolute right-[8%] bottom-3 w-[44%] h-28 rounded-full bg-white/55 blur-[48px]" />
         </motion.div>
 
         {/* Subtle Tactile Editorial Film Grain */}
@@ -286,23 +286,23 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           </div>
         </div>
 
-        {/* FOREGROUND LOW VALLEY CLOUD VEIL (hugs bottom floor without hiding mountains) */}
+        {/* FOREGROUND VALLEY CLOUD VEIL */}
         <div
           aria-hidden="true"
-          className="pointer-events-none select-none absolute inset-x-0 bottom-0 h-28 sm:h-32 z-[25] overflow-hidden"
+          className="pointer-events-none select-none absolute inset-x-0 bottom-0 h-32 sm:h-36 z-[25] overflow-hidden"
         >
           <motion.div
             animate={{ x: ['0%', '3%', '0%'] }}
             transition={{ duration: 18, repeat: Infinity, ease: 'easeInOut' }}
             className="absolute inset-x-[-10%] bottom-0 h-full"
           >
-            <div className="absolute -left-10 -bottom-10 w-[40%] h-28 rounded-full bg-white/85 blur-[28px]" />
-            <div className="absolute left-[24%] -bottom-12 w-[34%] h-24 rounded-full bg-[#F8FAFF]/90 blur-[26px]" />
-            <div className="absolute -right-8 -bottom-10 w-[38%] h-28 rounded-full bg-white/85 blur-[28px]" />
+            <div className="absolute -left-10 -bottom-10 w-[40%] h-32 rounded-full bg-white/85 blur-[32px]" />
+            <div className="absolute left-[24%] -bottom-12 w-[34%] h-28 rounded-full bg-[#F8FAFF]/90 blur-[28px]" />
+            <div className="absolute -right-8 -bottom-10 w-[38%] h-32 rounded-full bg-white/85 blur-[32px]" />
           </motion.div>
 
           {/* Clean white ground mist transition */}
-          <div className="absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-white via-white/80 to-transparent" />
+          <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-white via-white/85 to-transparent" />
         </div>
 
         {/* Bottom Editorial Hero Index Row (above cloud veil z-30) */}
