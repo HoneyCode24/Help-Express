@@ -308,14 +308,14 @@ export const Footer: React.FC<FooterProps> = ({
           </div>
         </div>
 
-        {/* STAGE 3: MONUMENTAL WHITE-ICE DISPLAY WATERMARK */}
+        {/* STAGE 3: FULL-WIDTH HIGH-CONTRAST EDITORIAL WORDMARK */}
         <div
           aria-hidden="true"
-          className="select-none pointer-events-none text-center overflow-hidden pt-2 pb-4"
+          className="select-none pointer-events-none w-screen relative left-1/2 -translate-x-1/2 text-center overflow-hidden pt-3 pb-4 px-2"
         >
           <span
-            className="font-serif font-medium tracking-[-0.04em] text-[13.5vw] xl:text-[192px] leading-[0.84] whitespace-nowrap block bg-gradient-to-b from-white via-white/80 to-white/10 bg-clip-text text-transparent"
-            style={{ WebkitTextStroke: '1px rgba(10, 70, 163, 0.065)' }}
+            className="font-serif font-semibold tracking-[-0.04em] text-[15vw] leading-[0.86] whitespace-nowrap block bg-gradient-to-b from-[#071636]/30 via-[#0A46A3]/20 to-[#0A46A3]/[0.05] bg-clip-text text-transparent"
+            style={{ WebkitTextStroke: '1.25px rgba(10, 70, 163, 0.22)' }}
           >
             Help Express
           </span>
