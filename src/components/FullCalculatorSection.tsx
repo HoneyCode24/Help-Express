@@ -1,8 +1,13 @@
-import React, { useMemo } from 'react';
-import { motion } from 'framer-motion';
-import { ArrowRight } from 'lucide-react';
+import React, { useMemo, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { ArrowRight, BarChart3, CalendarRange, Sparkles } from 'lucide-react';
 import { LOAN_CHAPTERS } from '../data/loansData';
-import { calculateEmi, formatCompactINR, formatINR } from '../utils/emi';
+import {
+  calculateEmi,
+  calculateYearlySchedule,
+  formatCompactINR,
+  formatINR,
+} from '../utils/emi';
 
 interface FullCalculatorSectionProps {
   amount: number;
@@ -18,26 +23,16 @@ interface FullCalculatorSectionProps {
 
 const EASE_OUT_EXPO: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
-const AMOUNT_TICKS = [
-  { label: '₹50K', value: 50_000 },
-  { label: '₹25L', value: 2_500_000 },
-  { label: '₹50L', value: 5_000_000 },
+const AMOUNT_PRESETS = [
+  { label: '₹5L', value: 500_000 },
+  { label: '₹15L', value: 1_500_000 },
+  { label: '₹35L', value: 3_500_000 },
+  { label: '₹75L', value: 7_500_000 },
   { label: '₹1Cr', value: 10_000_000 },
 ];
 
-const RATE_TICKS = [
-  { label: '8%', value: 8 },
-  { label: '12%', value: 12 },
-  { label: '16%', value: 16 },
-  { label: '20%', value: 20 },
-];
-
-const TENURE_TICKS = [
-  { label: '1 yr', value: 1 },
-  { label: '10 yrs', value: 10 },
-  { label: '20 yrs', value: 20 },
-  { label: '30 yrs', value: 30 },
-];
+const RATE_PRESETS = [8.5, 10.5, 12.0, 14.5];
+const TENURE_PRESETS = [1, 3, 5, 10, 20, 30];
 
 export const FullCalculatorSection: React.FC<FullCalculatorSectionProps> = ({
   amount,
@@ -50,429 +45,520 @@ export const FullCalculatorSection: React.FC<FullCalculatorSectionProps> = ({
   onSelectProduct,
   onTalkToExpert,
 }) => {
+  const [activeView, setActiveView] = useState<'breakdown' | 'schedule'>('breakdown');
+
   const emi = useMemo(
     () => calculateEmi(amount, annualRate, tenureMonths),
     [amount, annualRate, tenureMonths]
   );
 
-  const tenureYears = Math.max(1, Math.round(tenureMonths / 12));
   const clampedAmount = Math.min(Math.max(amount, 50_000), 10_000_000);
+  const tenureYears = Math.max(1, Math.round(tenureMonths / 12));
+
+  const schedule = useMemo(
+    () => calculateYearlySchedule(clampedAmount, annualRate, tenureYears * 12),
+    [clampedAmount, annualRate, tenureYears]
+  );
+
+  // Sample up to 5 clean milestone rows for the Schedule tab
+  const milestoneRows = useMemo(() => {
+    if (schedule.length <= 5) return schedule;
+    const indices = [
+      0,
+      Math.floor(schedule.length * 0.25),
+      Math.floor(schedule.length * 0.5),
+      Math.floor(schedule.length * 0.75),
+      schedule.length - 1,
+    ];
+    const unique = Array.from(new Set(indices));
+    return unique.map((i) => schedule[i]);
+  }, [schedule]);
+
+  // Real SVG coordinates derived from the amortization curve
+  const balanceCurve = useMemo(() => {
+    if (schedule.length === 0) {
+      return { balancePath: 'M 8 12 L 292 78', balanceArea: 'M 8 12 L 292 78 L 292 84 L 8 84 Z' };
+    }
+    const pts = [
+      { x: 8, y: 12 },
+      ...schedule.map((row, idx) => {
+        const x = 8 + ((idx + 1) / schedule.length) * 284;
+        const y = 12 + (1 - row.closingBalance / clampedAmount) * 66;
+        return { x: Number(x.toFixed(1)), y: Number(y.toFixed(1)) };
+      }),
+    ];
+    const balancePath = pts
+      .map((p, idx) => `${idx === 0 ? 'M' : 'L'} ${p.x} ${p.y}`)
+      .join(' ');
+    const balanceArea = `${balancePath} L 292 84 L 8 84 Z`;
+    return { balancePath, balanceArea };
+  }, [schedule, clampedAmount]);
+
   const amountPercent = ((clampedAmount - 50_000) / (10_000_000 - 50_000)) * 100;
   const ratePercent = ((annualRate - 8) / (20 - 8)) * 100;
   const tenurePercent = ((tenureYears - 1) / (30 - 1)) * 100;
-
-  const ringRadius = 42;
-  const ringCircumference = 2 * Math.PI * ringRadius;
-  const principalDash = (emi.principalPercentage / 100) * ringCircumference;
-
-  const curveBulgeY = Math.min(28, Math.max(6, Math.round((annualRate - 7) * 1.45)));
-  const payoffPath = `M 8 10 Q 150 ${curveBulgeY}, 292 62`;
-  const payoffArea = `${payoffPath} L 292 68 L 8 68 Z`;
 
   return (
     <section
       id="calculator"
       className="py-20 sm:py-28 lg:py-32 bg-ice-atmosphere border-t border-slate-200/60 relative overflow-x-clip"
     >
-      {/* Blended Editorial Watermark */}
+      {/* Subtle Architectural Watermark */}
       <div
         aria-hidden="true"
-        className="pointer-events-none select-none hidden lg:flex items-center justify-center absolute inset-x-0 top-16 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_18%,black_82%,transparent)]"
+        className="pointer-events-none select-none hidden lg:flex items-center justify-center absolute inset-x-0 top-14 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_18%,black_82%,transparent)]"
       >
-        <span className="font-serif uppercase tracking-[-0.03em] text-[13vw] leading-none bg-gradient-to-b from-[#0A46A3]/[0.055] via-[#2563EB]/[0.02] to-transparent bg-clip-text text-transparent whitespace-nowrap">
+        <span className="font-serif uppercase tracking-[-0.03em] text-[13vw] leading-none bg-gradient-to-b from-[#0A46A3]/[0.05] via-[#2563EB]/[0.02] to-transparent bg-clip-text text-transparent whitespace-nowrap">
           Clarity
         </span>
       </div>
 
-      {/* Subtle 2D Architectural Orbital Hairline */}
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 800 800"
-        fill="none"
-        className="pointer-events-none absolute -right-40 top-1/2 -translate-y-1/2 w-[720px] h-[720px] opacity-45"
-      >
-        <circle cx="400" cy="400" r="360" stroke="#C8D6EE" strokeWidth="1" />
-        <circle cx="400" cy="400" r="280" stroke="#D9E3F4" strokeWidth="1" strokeDasharray="4 8" />
-      </svg>
-
       <div className="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12">
         {/* Top Architectural Index Rule */}
         <div className="flex items-center justify-between border-b border-slate-900/10 pb-3 text-[10.5px] font-semibold uppercase tracking-[0.22em] text-slate-500">
-          <span>03 / Precision EMI Planner</span>
-          <span className="hidden sm:inline">Live Amortization &amp; Repayment Breakdown</span>
+          <span>03 / Precision EMI Workbench</span>
+          <span className="hidden sm:inline">Live Amortization &amp; Repayment Console</span>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
-          {/* LEFT EDITORIAL COLUMN */}
-          <div className="lg:col-span-5">
-            <div className="relative">
-              <span
-                aria-hidden="true"
-                className="hidden sm:block pointer-events-none select-none absolute left-[2px] top-[2px] font-serif text-[40px] sm:text-[56px] xl:text-[66px] leading-[0.98] tracking-[-0.035em] font-medium text-transparent"
-                style={{ WebkitTextStroke: '1px rgba(10, 70, 163, 0.14)' }}
+        {/* Centered-to-Split Header Row */}
+        <div className="mt-10 flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+          <div>
+            <div className="overflow-hidden">
+              <motion.h2
+                initial={{ y: '105%' }}
+                whileInView={{ y: '0%' }}
+                viewport={{ once: true, amount: 0.3 }}
+                transition={{ duration: 0.8, ease: EASE_OUT_EXPO }}
+                className="font-serif text-[38px] sm:text-[54px] xl:text-[64px] leading-[0.98] tracking-[-0.035em] font-medium bg-gradient-to-br from-[#071636] via-[#0B2D6E] to-[#0A46A3] bg-clip-text text-transparent pb-1"
               >
-                Smarter loans,
-              </span>
+                Smarter loans,{' '}
+                <span className="font-editorial italic text-[#0A46A3] font-semibold">
+                  better decisions<span className="text-[#2563EB]">.</span>
+                </span>
+              </motion.h2>
+            </div>
+          </div>
 
-              <div className="overflow-hidden relative">
-                <motion.h2
-                  initial={{ y: '105%' }}
-                  whileInView={{ y: '0%' }}
-                  viewport={{ once: true, amount: 0.3 }}
-                  transition={{ duration: 0.8, ease: EASE_OUT_EXPO }}
-                  className="font-serif text-[40px] sm:text-[56px] xl:text-[66px] leading-[0.98] tracking-[-0.035em] font-medium bg-gradient-to-br from-[#071636] via-[#0B2D6E] to-[#0A46A3] bg-clip-text text-transparent pb-1"
-                >
-                  Smarter loans,
-                </motion.h2>
+          <p className="text-[14.5px] sm:text-[15.5px] text-slate-600 max-w-md leading-relaxed lg:pb-2">
+            Calibrate loan amount, interest rate, and tenure to inspect your monthly
+            outflow and real year-by-year payoff schedule.
+          </p>
+        </div>
+
+        {/* UNIFIED LUXURY-TECH WORKBENCH CONSOLE */}
+        <motion.div
+          initial={{ opacity: 0, y: 22 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.65, ease: EASE_OUT_EXPO }}
+          className="mt-10 rounded-[28px] bg-white border border-[#D4DFEF] shadow-[0_28px_80px_-16px_rgba(7,22,54,0.12)] overflow-hidden grid grid-cols-1 lg:grid-cols-12"
+        >
+          {/* LEFT WORKBENCH: Precision Input Deck */}
+          <div className="lg:col-span-6 p-6 sm:p-9 lg:p-10 flex flex-col justify-between bg-white">
+            <div>
+              {/* Loan Purpose Segmented Switcher */}
+              <div className="flex items-center justify-between gap-2 mb-6">
+                <span className="text-[10.5px] font-bold uppercase tracking-[0.18em] text-slate-400">
+                  Loan Preset
+                </span>
+                <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#0A46A3]">
+                  <Sparkles className="w-3 h-3" />
+                  Synced with Hero
+                </span>
               </div>
 
-              <div className="overflow-hidden relative inline-block">
-                <motion.p
-                  initial={{ y: '105%' }}
-                  whileInView={{ y: '0%' }}
-                  viewport={{ once: true, amount: 0.3 }}
-                  transition={{ duration: 0.85, ease: EASE_OUT_EXPO, delay: 0.08 }}
-                  className="font-editorial italic text-[38px] sm:text-[54px] xl:text-[64px] leading-[1.02] text-[#0A46A3] font-semibold"
-                >
-                  better decisions<span className="text-[#2563EB]">.</span>
-                </motion.p>
-                <svg
-                  viewBox="0 0 240 12"
-                  fill="none"
-                  className="w-52 sm:w-64 h-3 mt-0.5"
-                  aria-hidden="true"
-                >
-                  <path
-                    d="M4 8.5C70 2.5 162 2.5 234 7.5"
-                    stroke="#2563EB"
-                    strokeWidth="2"
-                    strokeLinecap="round"
-                  />
-                </svg>
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-1.5 p-1.5 rounded-2xl bg-[#F4F7FC] border border-[#E2EAF7]">
+                {LOAN_CHAPTERS.map((ch) => {
+                  const active = selectedProductId === ch.id;
+                  return (
+                    <button
+                      key={ch.id}
+                      type="button"
+                      onClick={() => onSelectProduct(ch.id)}
+                      className={`py-2 px-2.5 rounded-xl text-[11.5px] font-semibold transition-all cursor-pointer truncate ${
+                        active
+                          ? 'bg-[#071636] text-white shadow-sm'
+                          : 'text-slate-600 hover:text-[#071636]'
+                      }`}
+                    >
+                      {ch.id === 'lap' ? 'LAP' : ch.titleLine1}
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* 1. LOAN AMOUNT CONTROL */}
+              <div className="mt-8">
+                <div className="flex items-baseline justify-between gap-2">
+                  <label
+                    htmlFor="calc-amount"
+                    className="text-[11px] font-bold uppercase tracking-[0.16em] text-slate-500"
+                  >
+                    Loan Amount
+                  </label>
+                  <span className="font-serif text-[26px] sm:text-[30px] font-semibold text-[#071636] tabular-nums leading-none">
+                    {formatINR(clampedAmount)}
+                  </span>
+                </div>
+
+                <input
+                  id="calc-amount"
+                  type="range"
+                  min={50_000}
+                  max={10_000_000}
+                  step={50_000}
+                  value={clampedAmount}
+                  onChange={(e) => onAmountChange(Number(e.target.value))}
+                  style={{
+                    background: `linear-gradient(to right, #0A46A3 0%, #0A46A3 ${amountPercent}%, #DCE5F5 ${amountPercent}%, #DCE5F5 100%)`,
+                  }}
+                  className="he-slider mt-3.5"
+                />
+
+                <div className="mt-3 flex flex-wrap gap-1.5">
+                  {AMOUNT_PRESETS.map((preset) => {
+                    const selected = clampedAmount === preset.value;
+                    return (
+                      <button
+                        key={preset.label}
+                        type="button"
+                        onClick={() => onAmountChange(preset.value)}
+                        className={`px-3 py-1 rounded-full text-[11px] font-semibold tabular-nums transition-colors cursor-pointer border ${
+                          selected
+                            ? 'bg-[#EFF6FF] border-[#0A46A3] text-[#0A46A3]'
+                            : 'bg-[#F8FAFF] border-[#E2EAF7] text-slate-500 hover:text-[#071636]'
+                        }`}
+                      >
+                        {preset.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* 2. INTEREST RATE CONTROL */}
+              <div className="mt-7 pt-6 border-t border-slate-100">
+                <div className="flex items-baseline justify-between gap-2">
+                  <label
+                    htmlFor="calc-rate"
+                    className="text-[11px] font-bold uppercase tracking-[0.16em] text-slate-500"
+                  >
+                    Interest Rate (p.a.)
+                  </label>
+                  <span className="font-serif text-[24px] sm:text-[26px] font-semibold text-[#0A46A3] tabular-nums leading-none">
+                    {annualRate.toFixed(2).replace(/\.00$/, '')}%
+                  </span>
+                </div>
+
+                <input
+                  id="calc-rate"
+                  type="range"
+                  min={8}
+                  max={20}
+                  step={0.25}
+                  value={annualRate}
+                  onChange={(e) => onRateChange(Number(e.target.value))}
+                  style={{
+                    background: `linear-gradient(to right, #2563EB 0%, #2563EB ${ratePercent}%, #DCE5F5 ${ratePercent}%, #DCE5F5 100%)`,
+                  }}
+                  className="he-slider mt-3.5"
+                />
+
+                <div className="mt-3 flex flex-wrap gap-1.5">
+                  {RATE_PRESETS.map((rateVal) => {
+                    const selected = Math.abs(annualRate - rateVal) < 0.05;
+                    return (
+                      <button
+                        key={rateVal}
+                        type="button"
+                        onClick={() => onRateChange(rateVal)}
+                        className={`px-3 py-1 rounded-full text-[11px] font-semibold tabular-nums transition-colors cursor-pointer border ${
+                          selected
+                            ? 'bg-[#EFF6FF] border-[#2563EB] text-[#0A46A3]'
+                            : 'bg-[#F8FAFF] border-[#E2EAF7] text-slate-500 hover:text-[#071636]'
+                        }`}
+                      >
+                        {rateVal}%
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* 3. TENURE CONTROL */}
+              <div className="mt-7 pt-6 border-t border-slate-100">
+                <div className="flex items-baseline justify-between gap-2">
+                  <label
+                    htmlFor="calc-tenure"
+                    className="text-[11px] font-bold uppercase tracking-[0.16em] text-slate-500"
+                  >
+                    Repayment Tenure
+                  </label>
+                  <span className="font-serif text-[24px] sm:text-[26px] font-semibold text-[#071636] tabular-nums leading-none">
+                    {tenureYears} {tenureYears === 1 ? 'Year' : 'Years'}{' '}
+                    <span className="font-sans text-xs font-medium text-slate-400">
+                      ({tenureYears * 12}m)
+                    </span>
+                  </span>
+                </div>
+
+                <input
+                  id="calc-tenure"
+                  type="range"
+                  min={1}
+                  max={30}
+                  step={1}
+                  value={tenureYears}
+                  onChange={(e) => onTenureChange(Number(e.target.value) * 12)}
+                  style={{
+                    background: `linear-gradient(to right, #0A46A3 0%, #0A46A3 ${tenurePercent}%, #DCE5F5 ${tenurePercent}%, #DCE5F5 100%)`,
+                  }}
+                  className="he-slider mt-3.5"
+                />
+
+                <div className="mt-3 flex flex-wrap gap-1.5">
+                  {TENURE_PRESETS.map((yr) => {
+                    const selected = tenureYears === yr;
+                    return (
+                      <button
+                        key={yr}
+                        type="button"
+                        onClick={() => onTenureChange(yr * 12)}
+                        className={`px-3 py-1 rounded-full text-[11px] font-semibold tabular-nums transition-colors cursor-pointer border ${
+                          selected
+                            ? 'bg-[#071636] border-[#071636] text-white'
+                            : 'bg-[#F8FAFF] border-[#E2EAF7] text-slate-500 hover:text-[#071636]'
+                        }`}
+                      >
+                        {yr}Y
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
             </div>
 
-            <p className="mt-5 text-[15.5px] text-slate-600 leading-relaxed max-w-md">
-              See what your monthly instalment, interest cost, and payoff curve look like
-              before you commit to a bank.
+            <p className="mt-7 pt-4 border-t border-slate-100 text-[11px] text-slate-400">
+              *Indicative reducing-balance calculation. Exact sanction terms depend on
+              lender underwriting.
             </p>
+          </div>
 
-            {/* Quick Loan Presets */}
-            <div className="mt-6 flex flex-wrap gap-2">
-              {LOAN_CHAPTERS.map((ch) => {
-                const active = selectedProductId === ch.id;
-                return (
+          {/* RIGHT WORKBENCH: Midnight Sapphire Live Output & Amortization Console */}
+          <div className="lg:col-span-6 bg-gradient-to-br from-[#071636] via-[#092152] to-[#0A46A3] text-white p-6 sm:p-9 lg:p-10 flex flex-col justify-between relative overflow-hidden">
+            {/* Subtle Radial Sapphire Glow */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute -top-24 -right-24 w-72 h-72 rounded-full bg-[#38BDF8]/15 blur-3xl"
+            />
+
+            <div className="relative z-10">
+              {/* Top Output Header + View Toggle */}
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="inline-flex items-center gap-2 text-[10.5px] font-bold uppercase tracking-[0.2em] text-[#7DD3FC]">
+                  <span className="w-2 h-2 rounded-full bg-[#38BDF8] animate-pulse" />
+                  <span>Estimated Monthly EMI</span>
+                </div>
+
+                {/* Breakdown vs Schedule Switcher */}
+                <div className="inline-flex p-1 rounded-full bg-black/25 border border-white/15">
                   <button
-                    key={ch.id}
                     type="button"
-                    onClick={() => onSelectProduct(ch.id)}
-                    className={`px-3.5 py-1.5 rounded-full text-[12px] font-semibold transition-all cursor-pointer border ${
-                      active
-                        ? 'bg-[#071636] border-[#071636] text-white shadow-sm'
-                        : 'bg-white border-[#D4DFEF] text-slate-600 hover:border-[#0A46A3]/45 hover:text-[#071636]'
+                    onClick={() => setActiveView('breakdown')}
+                    className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold transition-all cursor-pointer ${
+                      activeView === 'breakdown'
+                        ? 'bg-white text-[#071636]'
+                        : 'text-blue-100/80 hover:text-white'
                     }`}
                   >
-                    {ch.titleLine1} {ch.titleLine2}
+                    <BarChart3 className="w-3 h-3" />
+                    Breakdown
                   </button>
-                );
-              })}
-            </div>
-
-            {/* Crisp Architectural Summary Strip */}
-            <div className="mt-7 grid grid-cols-3 gap-3 rounded-2xl bg-white/95 border border-[#D4DFEF] p-4 shadow-[0_12px_32px_rgba(7,22,54,0.05)]">
-              <div>
-                <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
-                  Principal
-                </p>
-                <p className="mt-0.5 font-serif text-[20px] font-semibold text-[#071636] tabular-nums">
-                  {formatCompactINR(clampedAmount)}
-                </p>
-              </div>
-              <div className="border-l border-slate-200 pl-3">
-                <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
-                  Total Interest
-                </p>
-                <p className="mt-0.5 font-serif text-[20px] font-semibold text-[#2563EB] tabular-nums">
-                  {formatCompactINR(emi.totalInterest)}
-                </p>
-              </div>
-              <div className="border-l border-slate-200 pl-3">
-                <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
-                  Total Outflow
-                </p>
-                <p className="mt-0.5 font-serif text-[20px] font-semibold text-[#0A46A3] tabular-nums">
-                  {formatCompactINR(emi.totalPayment)}
-                </p>
-              </div>
-            </div>
-
-            {/* Dual-Arrow Swap Primary CTA */}
-            <button
-              type="button"
-              onClick={onTalkToExpert}
-              className="mt-7 inline-flex items-center gap-2.5 rounded-full bg-[#0A46A3] hover:bg-[#07357D] text-white text-[14px] font-medium px-6 py-3.5 shadow-[0_14px_30px_rgba(10,70,163,0.25)] transition-all duration-200 hover:-translate-y-0.5 cursor-pointer group overflow-hidden"
-            >
-              <span>Lock This Plan with an Expert</span>
-              <span className="relative w-4 h-4 overflow-hidden inline-flex items-center justify-center">
-                <ArrowRight className="w-4 h-4 absolute transition-transform duration-300 group-hover:translate-x-5" />
-                <ArrowRight className="w-4 h-4 absolute -translate-x-5 transition-transform duration-300 group-hover:translate-x-0" />
-              </span>
-            </button>
-          </div>
-
-          {/* RIGHT COLUMN: Two-Tone Midnight Sapphire & Pure-White Instrument */}
-          <div className="lg:col-span-7">
-            <motion.div
-              initial={{ opacity: 0, y: 22 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.65, ease: EASE_OUT_EXPO }}
-              className="relative rounded-[26px] overflow-hidden border border-[#0A46A3]/18 shadow-[0_32px_80px_-14px_rgba(7,22,54,0.18)] bg-white"
-            >
-              {/* TOP MIDNIGHT SAPPHIRE OUTPUT STAGE */}
-              <div className="bg-gradient-to-br from-[#071636] via-[#0A2558] to-[#0A46A3] text-white px-6 sm:px-9 py-7 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-                <div>
-                  <div className="flex items-center gap-2.5 text-[10.5px] font-bold uppercase tracking-[0.2em] text-[#7DD3FC]">
-                    <span className="w-5 h-px bg-[#7DD3FC]" />
-                    <span>Estimated Monthly Instalment</span>
-                  </div>
-
-                  <div className="mt-2 flex items-baseline gap-2">
-                    <span className="font-serif text-[38px] sm:text-[54px] font-semibold text-white tracking-tight tabular-nums leading-none">
-                      {formatINR(emi.monthlyEmi)}
-                    </span>
-                    <span className="text-xs sm:text-sm text-blue-200/80 font-medium">/ month</span>
-                  </div>
-
-                  <p className="mt-2 text-[12.5px] text-blue-100/80 tabular-nums">
-                    Total repayment:{' '}
-                    <span className="font-semibold text-white">
-                      {formatINR(emi.totalPayment)}
-                    </span>{' '}
-                    over {tenureYears} {tenureYears === 1 ? 'year' : 'years'}
-                  </p>
-                </div>
-
-                {/* High-Contrast Principal vs Interest SVG Ring */}
-                <div className="flex items-center gap-4 bg-black/25 border border-white/15 rounded-2xl px-4 py-3 self-start sm:self-auto">
-                  <div className="relative w-20 h-20 flex items-center justify-center shrink-0">
-                    <svg className="w-20 h-20 -rotate-90" viewBox="0 0 100 100">
-                      <circle
-                        cx="50"
-                        cy="50"
-                        r={ringRadius}
-                        fill="none"
-                        stroke="#38BDF8"
-                        strokeWidth="8"
-                      />
-                      <circle
-                        cx="50"
-                        cy="50"
-                        r={ringRadius}
-                        fill="none"
-                        stroke="#FFFFFF"
-                        strokeWidth="8"
-                        strokeDasharray={`${principalDash} ${ringCircumference}`}
-                        strokeLinecap="round"
-                      />
-                    </svg>
-                    <span className="absolute font-serif text-[15px] font-semibold text-white tabular-nums">
-                      {emi.principalPercentage}%
-                    </span>
-                  </div>
-
-                  <div className="space-y-1.5 text-[11.5px] tabular-nums">
-                    <div className="flex items-center gap-2">
-                      <span className="w-2 h-2 rounded-full bg-white" />
-                      <span className="text-blue-100/80">Principal</span>
-                      <span className="font-semibold text-white ml-auto">
-                        {emi.principalPercentage}%
-                      </span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <span className="w-2 h-2 rounded-full bg-[#38BDF8]" />
-                      <span className="text-blue-100/80">Interest</span>
-                      <span className="font-semibold text-[#7DD3FC] ml-auto">
-                        {emi.interestPercentage}%
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* BOTTOM SOLID WHITE CALIBRATION DECK */}
-              <div className="px-6 sm:px-9 py-7 space-y-6 bg-white">
-                {/* Loan Amount Slider + Scale Ticks */}
-                <div>
-                  <div className="flex items-baseline justify-between">
-                    <label
-                      htmlFor="calc-amount"
-                      className="text-[12px] font-bold uppercase tracking-[0.14em] text-slate-500"
-                    >
-                      Loan Amount
-                    </label>
-                    <span className="font-serif text-[22px] font-semibold text-[#071636] tabular-nums">
-                      {formatINR(clampedAmount)}
-                    </span>
-                  </div>
-                  <input
-                    id="calc-amount"
-                    type="range"
-                    min={50_000}
-                    max={10_000_000}
-                    step={50_000}
-                    value={clampedAmount}
-                    onChange={(e) => onAmountChange(Number(e.target.value))}
-                    style={{
-                      background: `linear-gradient(to right, #0A46A3 0%, #0A46A3 ${amountPercent}%, #CBD5E1 ${amountPercent}%, #CBD5E1 100%)`,
-                    }}
-                    className="he-slider mt-2.5"
-                  />
-                  <div className="mt-1.5 flex items-start justify-between">
-                    {AMOUNT_TICKS.map((t) => (
-                      <button
-                        key={t.label}
-                        type="button"
-                        onClick={() => onAmountChange(t.value)}
-                        className="flex flex-col items-center group cursor-pointer"
-                      >
-                        <span className="w-px h-1.5 bg-slate-300 group-hover:bg-[#0A46A3]" />
-                        <span className="text-[10px] font-semibold text-slate-400 group-hover:text-[#071636] tabular-nums mt-0.5">
-                          {t.label}
-                        </span>
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Interest Rate + Tenure */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                  <div>
-                    <div className="flex items-baseline justify-between">
-                      <label
-                        htmlFor="calc-rate"
-                        className="text-[12px] font-bold uppercase tracking-[0.14em] text-slate-500"
-                      >
-                        Interest Rate
-                      </label>
-                      <span className="font-serif text-[20px] font-semibold text-[#0A46A3] tabular-nums">
-                        {annualRate.toFixed(1).replace(/\.0$/, '')}% p.a.
-                      </span>
-                    </div>
-                    <input
-                      id="calc-rate"
-                      type="range"
-                      min={8}
-                      max={20}
-                      step={0.25}
-                      value={annualRate}
-                      onChange={(e) => onRateChange(Number(e.target.value))}
-                      style={{
-                        background: `linear-gradient(to right, #2563EB 0%, #2563EB ${ratePercent}%, #CBD5E1 ${ratePercent}%, #CBD5E1 100%)`,
-                      }}
-                      className="he-slider mt-2.5"
-                    />
-                    <div className="mt-1.5 flex items-start justify-between">
-                      {RATE_TICKS.map((t) => (
-                        <button
-                          key={t.label}
-                          type="button"
-                          onClick={() => onRateChange(t.value)}
-                          className="flex flex-col items-center group cursor-pointer"
-                        >
-                          <span className="w-px h-1.5 bg-slate-300 group-hover:bg-[#2563EB]" />
-                          <span className="text-[10px] font-semibold text-slate-400 group-hover:text-[#071636] tabular-nums mt-0.5">
-                            {t.label}
-                          </span>
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div>
-                    <div className="flex items-baseline justify-between">
-                      <label
-                        htmlFor="calc-tenure"
-                        className="text-[12px] font-bold uppercase tracking-[0.14em] text-slate-500"
-                      >
-                        Loan Tenure
-                      </label>
-                      <span className="font-serif text-[20px] font-semibold text-[#071636] tabular-nums">
-                        {tenureYears} {tenureYears === 1 ? 'yr' : 'yrs'}
-                      </span>
-                    </div>
-                    <input
-                      id="calc-tenure"
-                      type="range"
-                      min={1}
-                      max={30}
-                      step={1}
-                      value={tenureYears}
-                      onChange={(e) => onTenureChange(Number(e.target.value) * 12)}
-                      style={{
-                        background: `linear-gradient(to right, #0A46A3 0%, #0A46A3 ${tenurePercent}%, #CBD5E1 ${tenurePercent}%, #CBD5E1 100%)`,
-                      }}
-                      className="he-slider mt-2.5"
-                    />
-                    <div className="mt-1.5 flex items-start justify-between">
-                      {TENURE_TICKS.map((t) => (
-                        <button
-                          key={t.label}
-                          type="button"
-                          onClick={() => onTenureChange(t.value * 12)}
-                          className="flex flex-col items-center group cursor-pointer"
-                        >
-                          <span className="w-px h-1.5 bg-slate-300 group-hover:bg-[#0A46A3]" />
-                          <span className="text-[10px] font-semibold text-slate-400 group-hover:text-[#071636] tabular-nums mt-0.5">
-                            {t.label}
-                          </span>
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-
-                {/* Live Balance Payoff Curve Trajectory */}
-                <div className="rounded-2xl bg-[#F5F8FF] border border-[#DCE5F5] px-4 pt-3 pb-2.5">
-                  <div className="flex items-center justify-between text-[10.5px] font-semibold text-slate-500">
-                    <span>Principal Balance Trajectory</span>
-                    <span className="text-[#0A46A3] tabular-nums">
-                      {formatCompactINR(clampedAmount)} → ₹0 in {tenureYears} yrs
-                    </span>
-                  </div>
-
-                  <svg
-                    viewBox="0 0 300 72"
-                    className="w-full h-14 mt-1 overflow-visible"
-                    aria-hidden="true"
+                  <button
+                    type="button"
+                    onClick={() => setActiveView('schedule')}
+                    className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-semibold transition-all cursor-pointer ${
+                      activeView === 'schedule'
+                        ? 'bg-white text-[#071636]'
+                        : 'text-blue-100/80 hover:text-white'
+                    }`}
                   >
-                    <defs>
-                      <linearGradient id="calc-payoff-fill" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stopColor="#2563EB" stopOpacity="0.22" />
-                        <stop offset="100%" stopColor="#2563EB" stopOpacity="0.01" />
-                      </linearGradient>
-                    </defs>
-                    <path d={payoffArea} fill="url(#calc-payoff-fill)" />
-                    <path
-                      d={payoffPath}
-                      fill="none"
-                      stroke="#0A46A3"
-                      strokeWidth="2.2"
-                      strokeLinecap="round"
-                    />
-                    <circle cx="8" cy="10" r="3.5" fill="#3B82F6" />
-                    <circle cx="292" cy="62" r="3.5" fill="#0A46A3" />
-                  </svg>
+                    <CalendarRange className="w-3 h-3" />
+                    Schedule
+                  </button>
                 </div>
-
-                <p className="text-[11px] italic text-slate-400 text-center">
-                  Illustrative estimate only. Final rate, eligibility and charges are
-                  decided by the lender.
-                </p>
               </div>
-            </motion.div>
+
+              {/* Monumental EMI Figure */}
+              <div className="mt-4 flex items-baseline gap-2.5">
+                <span className="font-serif text-[46px] sm:text-[62px] font-semibold tracking-tight text-white tabular-nums leading-none">
+                  {formatINR(emi.monthlyEmi)}
+                </span>
+                <span className="text-sm text-blue-200/80 font-medium">/ month</span>
+              </div>
+
+              {/* Switchable Analytical View */}
+              <AnimatePresence mode="wait">
+                {activeView === 'breakdown' ? (
+                  <motion.div
+                    key="breakdown"
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -6 }}
+                    transition={{ duration: 0.22 }}
+                    className="mt-7 space-y-6"
+                  >
+                    {/* Segmented Wealth Proportion Bar */}
+                    <div>
+                      <div className="flex items-center justify-between text-[11.5px] font-medium mb-2 tabular-nums">
+                        <span className="text-white">
+                          Principal · {emi.principalPercentage}%
+                        </span>
+                        <span className="text-[#7DD3FC]">
+                          Interest · {emi.interestPercentage}%
+                        </span>
+                      </div>
+                      <div className="h-3 w-full rounded-full bg-black/30 p-0.5 flex gap-1 overflow-hidden">
+                        <div
+                          className="h-full rounded-full bg-white transition-all duration-300"
+                          style={{ width: `${emi.principalPercentage}%` }}
+                        />
+                        <div
+                          className="h-full rounded-full bg-[#38BDF8] transition-all duration-300"
+                          style={{ width: `${emi.interestPercentage}%` }}
+                        />
+                      </div>
+                    </div>
+
+                    {/* 3-Metric Console Cards */}
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                      <div className="rounded-2xl bg-white/[0.07] border border-white/12 p-4">
+                        <p className="text-[10px] font-semibold uppercase tracking-wider text-blue-200/75">
+                          Principal
+                        </p>
+                        <p className="mt-1 font-serif text-[20px] font-semibold text-white tabular-nums">
+                          {formatCompactINR(clampedAmount)}
+                        </p>
+                      </div>
+                      <div className="rounded-2xl bg-white/[0.07] border border-white/12 p-4">
+                        <p className="text-[10px] font-semibold uppercase tracking-wider text-blue-200/75">
+                          Total Interest
+                        </p>
+                        <p className="mt-1 font-serif text-[20px] font-semibold text-[#7DD3FC] tabular-nums">
+                          {formatCompactINR(emi.totalInterest)}
+                        </p>
+                      </div>
+                      <div className="rounded-2xl bg-white/[0.07] border border-white/12 p-4">
+                        <p className="text-[10px] font-semibold uppercase tracking-wider text-blue-200/75">
+                          Total Payable
+                        </p>
+                        <p className="mt-1 font-serif text-[20px] font-semibold text-white tabular-nums">
+                          {formatCompactINR(emi.totalPayment)}
+                        </p>
+                      </div>
+                    </div>
+
+                    {/* Live Amortization Balance Trajectory Graph */}
+                    <div className="rounded-2xl bg-black/25 border border-white/12 p-4">
+                      <div className="flex items-center justify-between text-[11px] mb-2">
+                        <span className="font-semibold text-blue-100">
+                          Remaining Principal Curve
+                        </span>
+                        <span className="text-[#7DD3FC] font-medium tabular-nums">
+                          {formatCompactINR(clampedAmount)} → ₹0
+                        </span>
+                      </div>
+                      <svg
+                        viewBox="0 0 300 88"
+                        className="w-full h-24 overflow-visible"
+                        aria-label="Loan balance payoff curve"
+                      >
+                        <defs>
+                          <linearGradient id="console-area" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stopColor="#38BDF8" stopOpacity="0.35" />
+                            <stop offset="100%" stopColor="#38BDF8" stopOpacity="0.02" />
+                          </linearGradient>
+                        </defs>
+                        <line x1="8" y1="20" x2="292" y2="20" stroke="rgba(255,255,255,0.08)" strokeWidth="1" />
+                        <line x1="8" y1="50" x2="292" y2="50" stroke="rgba(255,255,255,0.08)" strokeWidth="1" />
+                        <line x1="8" y1="80" x2="292" y2="80" stroke="rgba(255,255,255,0.12)" strokeWidth="1" />
+                        <path d={balanceCurve.balanceArea} fill="url(#console-area)" />
+                        <path
+                          d={balanceCurve.balancePath}
+                          fill="none"
+                          stroke="#7DD3FC"
+                          strokeWidth="2.5"
+                          strokeLinecap="round"
+                        />
+                        <circle cx="8" cy="12" r="3.5" fill="#FFFFFF" />
+                        <circle cx="292" cy="78" r="3.5" fill="#38BDF8" />
+                      </svg>
+                      <div className="flex justify-between text-[9.5px] uppercase tracking-wider text-blue-200/60 tabular-nums">
+                        <span>Year 1</span>
+                        <span>Midpoint</span>
+                        <span>Year {tenureYears}</span>
+                      </div>
+                    </div>
+                  </motion.div>
+                ) : (
+                  <motion.div
+                    key="schedule"
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -6 }}
+                    transition={{ duration: 0.22 }}
+                    className="mt-7 rounded-2xl bg-black/25 border border-white/12 overflow-hidden"
+                  >
+                    <div className="grid grid-cols-4 px-4 py-2.5 border-b border-white/10 text-[10px] font-bold uppercase tracking-wider text-blue-200/75">
+                      <span>Year</span>
+                      <span className="text-right">Principal</span>
+                      <span className="text-right">Interest</span>
+                      <span className="text-right">Balance</span>
+                    </div>
+                    <div className="divide-y divide-white/10">
+                      {milestoneRows.map((row) => (
+                        <div
+                          key={row.year}
+                          className="grid grid-cols-4 px-4 py-3 text-[12px] tabular-nums items-center"
+                        >
+                          <span className="font-semibold text-white">Yr {row.year}</span>
+                          <span className="text-right text-blue-100">
+                            {formatCompactINR(row.principalPaid)}
+                          </span>
+                          <span className="text-right text-[#7DD3FC]">
+                            {formatCompactINR(row.interestPaid)}
+                          </span>
+                          <span className="text-right font-semibold text-white">
+                            {formatCompactINR(row.closingBalance)}
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+
+            {/* Bottom Console Conversion Bar */}
+            <div className="relative z-10 mt-8 pt-6 border-t border-white/12 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <p className="text-[12px] text-blue-100/80">
+                Compare actual bank term sheets for{' '}
+                <span className="font-semibold text-white tabular-nums">
+                  {formatCompactINR(clampedAmount)}
+                </span>
+              </p>
+
+              <button
+                type="button"
+                onClick={onTalkToExpert}
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-white hover:bg-[#EFF6FF] text-[#071636] text-[13.5px] font-bold px-6 py-3 shadow-lg transition-all duration-200 hover:-translate-y-0.5 cursor-pointer group shrink-0"
+              >
+                <span>Lock This Plan</span>
+                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" />
+              </button>
+            </div>
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

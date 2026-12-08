@@ -53,6 +53,58 @@ export function calculateEmi(
   };
 }
 
+export interface YearlyAmortizationRow {
+  year: number;
+  principalPaid: number;
+  interestPaid: number;
+  closingBalance: number;
+}
+
+/**
+ * Generates an accurate year-by-year reducing-balance amortization schedule.
+ */
+export function calculateYearlySchedule(
+  principal: number,
+  annualRatePercent: number,
+  tenureMonths: number
+): YearlyAmortizationRow[] {
+  if (principal <= 0 || tenureMonths <= 0) return [];
+
+  const monthlyRate = annualRatePercent / 12 / 100;
+  const emi =
+    annualRatePercent <= 0
+      ? principal / tenureMonths
+      : (principal * monthlyRate * Math.pow(1 + monthlyRate, tenureMonths)) /
+        (Math.pow(1 + monthlyRate, tenureMonths) - 1);
+
+  let balance = principal;
+  const rows: YearlyAmortizationRow[] = [];
+  const totalYears = Math.ceil(tenureMonths / 12);
+
+  for (let year = 1; year <= totalYears; year++) {
+    let yearPrincipal = 0;
+    let yearInterest = 0;
+    const monthsInYear = Math.min(12, tenureMonths - (year - 1) * 12);
+
+    for (let m = 0; m < monthsInYear; m++) {
+      const interest = balance * monthlyRate;
+      const principalPart = Math.min(balance, Math.max(0, emi - interest));
+      balance = Math.max(0, balance - principalPart);
+      yearInterest += interest;
+      yearPrincipal += principalPart;
+    }
+
+    rows.push({
+      year,
+      principalPaid: Math.round(yearPrincipal),
+      interestPaid: Math.round(yearInterest),
+      closingBalance: Math.round(balance),
+    });
+  }
+
+  return rows;
+}
+
 /**
  * Formats numbers using the Indian numbering system (Lakhs / Crores), e.g. ₹15,00,000.
  */
