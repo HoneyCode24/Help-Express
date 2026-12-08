@@ -1,5 +1,4 @@
 import React from 'react';
-import { ArrowDown } from 'lucide-react';
 import { BANKING_PARTNERS, type BankingPartner } from '../data/loansData';
 
 /**
@@ -102,11 +101,6 @@ const PartnerTypographicLockup: React.FC<{ partner: BankingPartner }> = ({
 };
 
 export const PartnerMarquee: React.FC = () => {
-  const scrollToNext = () => {
-    const el = document.querySelector('#loans');
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
-  };
-
   return (
     <div className="relative z-20 w-full bg-white border-t border-slate-200/80">
       <div className="sm:hidden pt-2.5 pb-0.5 text-center">
@@ -130,16 +124,9 @@ export const PartnerMarquee: React.FC = () => {
           </div>
         </div>
 
-        <button
-          type="button"
-          onClick={scrollToNext}
-          className="shrink-0 pl-5 border-l border-slate-200 hidden md:inline-flex items-center gap-2.5 text-[12px] font-medium text-slate-600 hover:text-[#0A46A3] transition-colors cursor-pointer group"
-        >
-          <span>Scroll to explore</span>
-          <span className="w-7 h-7 rounded-full border border-slate-200 flex items-center justify-center group-hover:border-[#0A46A3] group-hover:bg-[#0A46A3] group-hover:text-white transition-all overflow-hidden relative">
-            <ArrowDown className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-y-0.5" />
-          </span>
-        </button>
+        <div className="shrink-0 pl-5 border-l border-slate-200 hidden md:flex items-center gap-1.5 text-[11.5px] font-semibold text-slate-500 whitespace-nowrap">
+          <span className="text-[#0A46A3]">11+</span> Direct Desks
+        </div>
       </div>
     </div>
   );

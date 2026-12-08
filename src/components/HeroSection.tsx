@@ -1,6 +1,6 @@
 import React, { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { ArrowRight, Building2, CalendarCheck2, Play, ShieldCheck } from 'lucide-react';
+import { ArrowDown, ArrowRight, Headphones, Play, ShieldCheck, Zap } from 'lucide-react';
 import { HeroPhoneShowcase } from './HeroPhoneShowcase';
 import { PartnerMarquee } from './PartnerMarquee';
 import type { LoanChapter } from '../data/loansData';
@@ -29,271 +29,283 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
   });
 
   const bgY = useTransform(scrollYProgress, [0, 1], ['0%', '8%']);
-  const watermarkX = useTransform(scrollYProgress, [0, 1], ['0%', '-4%']);
+
+  const scrollToCalculator = () => {
+    const el = document.querySelector('#calculator');
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  const scrollToNext = () => {
+    const el = document.querySelector('#loans');
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
 
   return (
     <section
       id="hero"
       ref={heroRef}
-      className="relative min-h-screen flex flex-col justify-between overflow-x-clip bg-gradient-to-b from-[#DCEAF8] via-[#EDF4FB] to-white pt-20 sm:pt-24"
+      className="relative flex flex-col justify-between overflow-x-clip bg-[#DCE5F0]"
     >
-      {/* Dehradun & Mussoorie Backdrop */}
-      <motion.div
-        style={{ y: bgY }}
-        aria-hidden="true"
-        className="absolute inset-0 pointer-events-none select-none overflow-hidden"
-      >
-        <img
-          src="/images/dehradun-hero.jpg"
-          alt="Dehradun and Mussoorie Himalayan foothills landscape"
-          className="w-full h-full object-cover object-center"
+      {/* 100vh Serene Misty Himalayan Stage */}
+      <div className="relative min-h-screen flex flex-col justify-between pt-20 sm:pt-24">
+        {/* Desaturated Editorial Misty Himalayan Peaks Backdrop */}
+        <motion.div
+          style={{ y: bgY }}
+          aria-hidden="true"
+          className="absolute inset-0 pointer-events-none select-none overflow-hidden"
+        >
+          <img
+            src="/images/dehradun-hero.jpg"
+            alt="Dehradun and Mussoorie Himalayan foothills in morning mist"
+            className="w-full h-full object-cover object-center grayscale-[35%] contrast-[1.04] brightness-[1.03]"
+          />
+          {/* Serene silver-ice atmospheric haze */}
+          <div className="absolute inset-0 bg-gradient-to-b from-[#DDE6F1]/75 via-[#E8EEF6]/35 to-[#F4F7FC]/90" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_50%_58%_at_18%_44%,rgba(241,245,251,0.75)_0%,rgba(241,245,251,0)_100%)]" />
+          <div className="absolute inset-0 bg-[radial-gradient(ellipse_44%_54%_at_84%_44%,rgba(241,245,251,0.68)_0%,rgba(241,245,251,0)_100%)]" />
+          {/* Soft mist fade at very bottom */}
+          <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-white via-white/70 to-transparent" />
+        </motion.div>
+
+        {/* Subtle Tactile Editorial Film Grain */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 opacity-[0.025] mix-blend-multiply"
+          style={{
+            backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`,
+          }}
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#DCEAF8]/50 via-transparent to-transparent" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_48%_56%_at_18%_42%,rgba(244,249,255,0.78)_0%,rgba(244,249,255,0)_100%)]" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_42%_50%_at_84%_42%,rgba(244,249,255,0.72)_0%,rgba(244,249,255,0)_100%)]" />
-        <div className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-white via-white/85 to-transparent" />
-      </motion.div>
 
-      {/* Atmospheric Blended DEHRADUN Wordmark */}
-      <motion.div
-        style={{ x: watermarkX }}
-        aria-hidden="true"
-        className="pointer-events-none select-none hidden lg:flex items-center justify-center absolute inset-x-0 top-[16%] z-[5] overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_16%,black_84%,transparent)]"
-      >
-        <span className="font-serif uppercase tracking-[-0.03em] text-[15.5vw] leading-none bg-gradient-to-b from-[#0A46A3]/[0.08] via-[#1D4ED8]/[0.035] to-transparent bg-clip-text text-transparent mix-blend-multiply whitespace-nowrap">
-          Dehradun
-        </span>
-      </motion.div>
+        {/* Large Sweeping Orbital Ring Behind Phone (matches reference) */}
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 900 900"
+          fill="none"
+          className="pointer-events-none hidden lg:block absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[680px] h-[680px] z-[8]"
+        >
+          <circle
+            cx="450"
+            cy="450"
+            r="330"
+            stroke="rgba(255, 255, 255, 0.72)"
+            strokeWidth="1.2"
+          />
+        </svg>
 
-      {/* Subtle Tactile Film Grain */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-[0.026] mix-blend-multiply"
-        style={{
-          backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")`,
-        }}
-      />
+        {/* Main 3-Column Editorial Hero Stage */}
+        <div className="relative z-10 flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-8 lg:px-12 py-6 lg:py-8 grid grid-cols-1 lg:grid-cols-12 items-center gap-10 lg:gap-0">
+          {/* LEFT COLUMN */}
+          <div className="lg:col-span-4 relative z-10 flex flex-col items-start text-left">
+            {/* Tracked Value Eyebrow */}
+            <motion.p
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, ease: EASE_OUT_EXPO }}
+              className="text-[10.5px] font-semibold uppercase tracking-[0.26em] text-slate-600 mb-5"
+            >
+              Secure &nbsp;•&nbsp; Transparent &nbsp;•&nbsp; Fast
+            </motion.p>
 
-      {/* Swiss Editorial Top Margin Hairline & Coordinates */}
-      <div className="relative z-20 max-w-[1440px] w-full mx-auto px-4 sm:px-8 lg:px-12 pt-1.5 sm:pt-2">
-        <div className="flex items-center justify-between border-b border-slate-900/10 pb-2 text-[9.5px] sm:text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-600/85">
-          <span>30.36° N · Selaqui, Dehradun</span>
-          <span className="hidden sm:inline">Your Loan Destination · Est. 2018</span>
-        </div>
-      </div>
-
-      {/* Main Responsive Stage */}
-      <div className="relative flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-8 lg:px-12 py-6 lg:py-8 grid grid-cols-1 lg:grid-cols-12 items-center gap-8 lg:gap-0">
-        {/* LEFT COLUMN */}
-        <div className="lg:col-span-4 relative z-10 flex flex-col items-start text-left">
-          {/* Desktop Split Left ("Your Financial") */}
-          <div className="hidden lg:block">
-            <div className="overflow-hidden">
-              <motion.p
-                initial={{ y: '110%' }}
-                animate={{ y: '0%' }}
-                transition={{ duration: 0.85, ease: EASE_OUT_EXPO }}
-                className="font-editorial italic font-normal text-[64px] xl:text-[72px] leading-[0.88] tracking-[-0.02em] text-[#0A46A3] pl-12"
-              >
-                Your
-              </motion.p>
-            </div>
-
-            <div className="overflow-visible lg:-mr-14 relative mt-0.5">
-              <span
-                aria-hidden="true"
-                className="pointer-events-none select-none absolute left-[3px] top-[3px] font-serif text-[82px] xl:text-[106px] leading-[0.86] tracking-[-0.045em] font-medium whitespace-nowrap text-transparent"
-                style={{ WebkitTextStroke: '1px rgba(10, 70, 163, 0.16)' }}
-              >
-                Financial
-              </span>
-              <div className="overflow-hidden relative">
+            {/* Desktop Headline ("Your Financial / Partner for a Better Tomorrow.") */}
+            <div className="hidden lg:block">
+              <div className="overflow-hidden">
+                <motion.p
+                  initial={{ y: '110%' }}
+                  animate={{ y: '0%' }}
+                  transition={{ duration: 0.8, ease: EASE_OUT_EXPO }}
+                  className="font-editorial italic font-normal text-[54px] xl:text-[64px] leading-[0.88] text-[#0A46A3] pl-8"
+                >
+                  Your
+                </motion.p>
+              </div>
+              <div className="overflow-hidden">
                 <motion.h1
                   initial={{ y: '110%' }}
                   animate={{ y: '0%' }}
-                  transition={{ duration: 0.9, ease: EASE_OUT_EXPO, delay: 0.07 }}
-                  className="font-serif text-[82px] xl:text-[106px] leading-[0.86] tracking-[-0.045em] font-medium whitespace-nowrap bg-gradient-to-br from-[#071636] via-[#0B2D6E] to-[#0A46A3] bg-clip-text text-transparent pb-1.5"
+                  transition={{ duration: 0.85, ease: EASE_OUT_EXPO, delay: 0.06 }}
+                  className="font-serif text-[74px] xl:text-[96px] leading-[0.88] tracking-[-0.04em] text-[#071636] font-medium"
                 >
                   Financial
                 </motion.h1>
               </div>
-            </div>
-          </div>
-
-          {/* Mobile & Tablet Cohesive Headline */}
-          <div className="lg:hidden w-full">
-            <p className="font-editorial italic text-[36px] sm:text-[48px] leading-[0.95] text-[#0A46A3]">
-              Your
-            </p>
-            <h1 className="font-serif text-[46px] sm:text-[66px] leading-[0.94] tracking-[-0.035em] font-medium bg-gradient-to-br from-[#071636] via-[#0B2D6E] to-[#0A46A3] bg-clip-text text-transparent pb-1">
-              Financial Goals.
-            </h1>
-            <p className="font-editorial italic text-[36px] sm:text-[48px] leading-[1.02] text-[#0A46A3] font-semibold">
-              Our Priority<span className="text-[#2563EB]">.</span>
-            </p>
-            <svg viewBox="0 0 220 12" fill="none" className="w-40 sm:w-48 h-2.5 mt-0.5" aria-hidden="true">
-              <path
-                d="M4 8.5C64 2.5 148 2.5 214 7.5"
-                stroke="#2563EB"
-                strokeWidth="2"
-                strokeLinecap="round"
-              />
-            </svg>
-          </div>
-
-          {/* Self-drawing Cobalt Rule + Hinglish Tagline */}
-          <div className="mt-4 flex items-stretch gap-3.5 relative z-30">
-            <motion.span
-              initial={{ scaleY: 0 }}
-              animate={{ scaleY: 1 }}
-              transition={{ duration: 0.65, ease: EASE_OUT_EXPO, delay: 0.28 }}
-              style={{ transformOrigin: 'top' }}
-              className="w-[2px] bg-[#2563EB] rounded-full shrink-0"
-            />
-            <motion.p
-              initial={{ opacity: 0, x: -10 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.65, ease: EASE_OUT_EXPO, delay: 0.3 }}
-              className="font-editorial italic text-[22px] sm:text-[26px] text-[#071636] font-medium leading-snug"
-            >
-              Jaroorat aapki, saath humara.
-            </motion.p>
-          </div>
-
-          <motion.p
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, ease: EASE_OUT_EXPO, delay: 0.36 }}
-            className="mt-3.5 text-[14.5px] sm:text-[15px] text-slate-700 leading-relaxed max-w-[385px] relative z-30"
-          >
-            From home to business, we help you get the right loan with a simple
-            process, expert guidance, and complete transparency.
-          </motion.p>
-
-          {/* Dual-Arrow Primary CTA + Secondary Trigger */}
-          <motion.div
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.65, ease: EASE_OUT_EXPO, delay: 0.44 }}
-            className="mt-6 flex flex-wrap items-center gap-4 relative z-30"
-          >
-            <button
-              type="button"
-              onClick={onExploreLoans}
-              className="inline-flex items-center gap-2.5 rounded-full bg-[#0A46A3] hover:bg-[#07357D] text-white text-[14px] font-medium px-6 py-3.5 shadow-[0_14px_30px_rgba(10,70,163,0.28)] transition-all duration-200 hover:-translate-y-0.5 cursor-pointer group overflow-hidden"
-            >
-              <span>Explore Loan Options</span>
-              <span className="relative w-4 h-4 overflow-hidden inline-flex items-center justify-center">
-                <ArrowRight className="w-4 h-4 absolute transition-transform duration-300 group-hover:translate-x-5" />
-                <ArrowRight className="w-4 h-4 absolute -translate-x-5 transition-transform duration-300 group-hover:translate-x-0" />
-              </span>
-            </button>
-
-            <button
-              type="button"
-              onClick={onWatchHowItWorks}
-              className="inline-flex items-center gap-2.5 text-[14px] font-medium text-[#071636] hover:text-[#0A46A3] transition-colors cursor-pointer group"
-            >
-              <span className="w-10 h-10 rounded-full bg-white/95 border border-slate-200 shadow-sm flex items-center justify-center group-hover:border-[#0A46A3]/40 group-hover:scale-105 transition-all">
-                <Play className="w-3.5 h-3.5 fill-[#0A46A3] text-[#0A46A3] ml-0.5" />
-              </span>
-              <span>Watch How It Works</span>
-            </button>
-          </motion.div>
-        </div>
-
-        {/* CENTER COLUMN: Cobalt Luxury-Tech iPhone Showcase */}
-        <div className="lg:col-span-4 relative z-20 flex justify-center items-center">
-          <HeroPhoneShowcase
-            selectedProductId={selectedProductId}
-            onSelectChapter={onSelectChapter}
-            onCheckEligibility={onCheckEligibility}
-          />
-        </div>
-
-        {/* RIGHT COLUMN: Desktop Headline Closure + Firm Credentials Card */}
-        <div className="lg:col-span-4 relative z-10 flex flex-col items-center lg:items-end text-center lg:text-right">
-          <div className="hidden lg:block lg:-ml-12 relative">
-            <span
-              aria-hidden="true"
-              className="pointer-events-none select-none absolute left-[3px] top-[3px] font-serif text-[82px] xl:text-[106px] leading-[0.86] tracking-[-0.045em] font-medium text-transparent"
-              style={{ WebkitTextStroke: '1px rgba(10, 70, 163, 0.16)' }}
-            >
-              Goals.
-            </span>
-
-            <div className="overflow-hidden relative">
-              <motion.p
-                initial={{ y: '110%' }}
-                animate={{ y: '0%' }}
-                transition={{ duration: 0.9, ease: EASE_OUT_EXPO, delay: 0.14 }}
-                className="font-serif text-[82px] xl:text-[106px] leading-[0.86] tracking-[-0.045em] font-medium bg-gradient-to-br from-[#071636] via-[#0B2D6E] to-[#0A46A3] bg-clip-text text-transparent pb-1.5"
-              >
-                Goals.
-              </motion.p>
+              <div className="overflow-hidden mt-2">
+                <motion.p
+                  initial={{ y: '110%' }}
+                  animate={{ y: '0%' }}
+                  transition={{ duration: 0.85, ease: EASE_OUT_EXPO, delay: 0.14 }}
+                  className="font-editorial italic text-[28px] xl:text-[34px] leading-[1.1] text-[#071636] font-medium whitespace-nowrap"
+                >
+                  Partner for a Better Tomorrow.
+                </motion.p>
+              </div>
             </div>
 
-            <div className="overflow-hidden relative inline-block">
-              <motion.p
-                initial={{ y: '110%' }}
-                animate={{ y: '0%' }}
-                transition={{ duration: 0.9, ease: EASE_OUT_EXPO, delay: 0.22 }}
-                className="font-editorial italic text-[54px] xl:text-[72px] leading-[0.98] text-[#0A46A3] font-semibold mt-0.5 whitespace-nowrap"
-              >
-                Our Priority<span className="text-[#2563EB]">.</span>
-              </motion.p>
-              <motion.svg
-                initial={{ pathLength: 0, opacity: 0 }}
-                animate={{ pathLength: 1, opacity: 1 }}
-                transition={{ duration: 0.85, ease: EASE_OUT_EXPO, delay: 0.5 }}
-                viewBox="0 0 220 12"
-                fill="none"
-                className="w-44 sm:w-52 h-3 lg:ml-auto mt-0.5"
-                aria-hidden="true"
-              >
-                <motion.path
-                  d="M4 8.5C64 2.5 148 2.5 214 7.5"
-                  stroke="#2563EB"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                />
-              </motion.svg>
-            </div>
-          </div>
-
-          {/* Authentic Firm Trust Bar */}
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, ease: EASE_OUT_EXPO, delay: 0.38 }}
-            className="lg:mt-7 w-full max-w-[360px] rounded-2xl bg-white/95 border border-[#D4DFEF] shadow-[0_16px_40px_rgba(7,22,54,0.08)] px-4 py-3 text-left relative z-30"
-          >
-            <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-slate-100 text-[11.5px]">
-              <span className="inline-flex items-center gap-1.5 font-semibold text-[#071636]">
-                <Building2 className="w-3.5 h-3.5 text-[#0A46A3]" />
-                11 Lending Partners
-              </span>
-              <span className="h-3.5 w-px bg-slate-200" />
-              <span className="inline-flex items-center gap-1.5 font-semibold text-[#071636]">
-                <CalendarCheck2 className="w-3.5 h-3.5 text-[#2563EB]" />
-                Since 2018
-              </span>
-            </div>
-
-            <div className="pt-2.5 flex items-center gap-2">
-              <span className="w-6 h-6 rounded-full bg-[#EFF6FF] text-[#0A46A3] flex items-center justify-center shrink-0">
-                <ShieldCheck className="w-3.5 h-3.5" />
-              </span>
-              <p className="text-[11.5px] font-semibold text-[#071636]">
-                Direct Bank &amp; NBFC Desks{' '}
-                <span className="font-normal text-slate-500">· Zero Hidden Fees</span>
+            {/* Mobile & Tablet Cohesive Unbroken Headline */}
+            <div className="lg:hidden w-full">
+              <p className="font-editorial italic text-[36px] sm:text-[46px] leading-[0.95] text-[#0A46A3]">
+                Your
+              </p>
+              <h1 className="font-serif text-[46px] sm:text-[64px] leading-[0.94] tracking-[-0.035em] font-medium text-[#071636]">
+                Financial Goals.
+              </h1>
+              <p className="font-editorial italic text-[26px] sm:text-[34px] leading-[1.1] text-[#0A46A3] font-semibold mt-1">
+                Our Priority.
               </p>
             </div>
-          </motion.div>
+
+            <motion.p
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.65, ease: EASE_OUT_EXPO, delay: 0.24 }}
+              className="mt-5 text-[14.5px] sm:text-[15px] text-slate-600 leading-relaxed max-w-[370px]"
+            >
+              Simple, secure, and transparent loan solutions across 11+ banking partners
+              in Dehradun — all in one place.
+            </motion.p>
+
+            {/* Primary Dark Sapphire Pill + Play Trigger */}
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.65, ease: EASE_OUT_EXPO, delay: 0.32 }}
+              className="mt-7 flex flex-wrap items-center gap-4"
+            >
+              <button
+                type="button"
+                onClick={onExploreLoans}
+                className="inline-flex items-center gap-2.5 rounded-full bg-[#071636] hover:bg-[#0A46A3] text-white text-[13.5px] font-medium px-6 py-3.5 shadow-[0_14px_30px_rgba(7,22,54,0.22)] transition-all duration-200 hover:-translate-y-0.5 cursor-pointer group overflow-hidden"
+              >
+                <span>Explore Loan Options</span>
+                <span className="relative w-4 h-4 overflow-hidden inline-flex items-center justify-center">
+                  <ArrowRight className="w-4 h-4 absolute transition-transform duration-300 group-hover:translate-x-5" />
+                  <ArrowRight className="w-4 h-4 absolute -translate-x-5 transition-transform duration-300 group-hover:translate-x-0" />
+                </span>
+              </button>
+
+              <button
+                type="button"
+                onClick={onWatchHowItWorks}
+                className="inline-flex items-center gap-2.5 text-[13.5px] font-medium text-[#071636] hover:text-[#0A46A3] transition-colors cursor-pointer group"
+              >
+                <span className="w-10 h-10 rounded-full bg-white/95 border border-slate-200 shadow-sm flex items-center justify-center group-hover:border-[#0A46A3]/40 group-hover:scale-105 transition-all">
+                  <Play className="w-3.5 h-3.5 fill-[#071636] text-[#071636] ml-0.5" />
+                </span>
+                <span>Watch How It Works</span>
+              </button>
+            </motion.div>
+          </div>
+
+          {/* CENTER COLUMN: Tilted 3D Perspective iPhone Showcase */}
+          <div className="lg:col-span-4 relative z-20 flex justify-center items-center">
+            <HeroPhoneShowcase
+              selectedProductId={selectedProductId}
+              onSelectChapter={onSelectChapter}
+              onCheckEligibility={onCheckEligibility}
+              onViewCalculator={scrollToCalculator}
+            />
+          </div>
+
+          {/* RIGHT COLUMN: Desktop "Goals. Our Priority." + Clean Frosted 3-Feature Stack */}
+          <div className="lg:col-span-4 relative z-10 flex flex-col items-center lg:items-end text-center lg:text-right">
+            <div className="hidden lg:block">
+              <div className="overflow-hidden">
+                <motion.p
+                  initial={{ y: '110%' }}
+                  animate={{ y: '0%' }}
+                  transition={{ duration: 0.85, ease: EASE_OUT_EXPO, delay: 0.12 }}
+                  className="font-serif text-[74px] xl:text-[96px] leading-[0.88] tracking-[-0.04em] text-[#071636] font-medium"
+                >
+                  Goals.
+                </motion.p>
+              </div>
+
+              <div className="overflow-hidden mt-1">
+                <motion.p
+                  initial={{ y: '110%' }}
+                  animate={{ y: '0%' }}
+                  transition={{ duration: 0.85, ease: EASE_OUT_EXPO, delay: 0.2 }}
+                  className="font-editorial italic text-[46px] xl:text-[58px] leading-[0.98] text-[#0A46A3] font-medium whitespace-nowrap"
+                >
+                  Our Priority.
+                </motion.p>
+              </div>
+            </div>
+
+            {/* Minimal Frosted 3-Pillar Feature Card (Matches Reference) */}
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, ease: EASE_OUT_EXPO, delay: 0.34 }}
+              className="lg:mt-8 w-full max-w-[290px] rounded-2xl bg-white/75 backdrop-blur-md border border-white/85 shadow-[0_16px_40px_rgba(7,22,54,0.08)] p-4.5 text-left space-y-3.5"
+            >
+              <div className="flex items-center gap-3">
+                <span className="w-8 h-8 rounded-xl bg-white border border-slate-200/80 flex items-center justify-center text-[#0A46A3] shrink-0 shadow-2xs">
+                  <Zap className="w-4 h-4" />
+                </span>
+                <div>
+                  <p className="text-[12.5px] font-semibold text-[#071636] leading-tight">
+                    Lightning Fast
+                  </p>
+                  <p className="text-[11px] text-slate-500">Screen 11 Banks in Minutes</p>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-3">
+                <span className="w-8 h-8 rounded-xl bg-white border border-slate-200/80 flex items-center justify-center text-[#0A46A3] shrink-0 shadow-2xs">
+                  <ShieldCheck className="w-4 h-4" />
+                </span>
+                <div>
+                  <p className="text-[12.5px] font-semibold text-[#071636] leading-tight">
+                    Bank-Grade Privacy
+                  </p>
+                  <p className="text-[11px] text-slate-500">Zero Blind CIBIL Inquiries</p>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-3">
+                <span className="w-8 h-8 rounded-xl bg-white border border-slate-200/80 flex items-center justify-center text-[#0A46A3] shrink-0 shadow-2xs">
+                  <Headphones className="w-4 h-4" />
+                </span>
+                <div>
+                  <p className="text-[12.5px] font-semibold text-[#071636] leading-tight">
+                    Dedicated Support
+                  </p>
+                  <p className="text-[11px] text-slate-500">Selaqui, Dehradun Since 2018</p>
+                </div>
+              </div>
+            </motion.div>
+          </div>
+        </div>
+
+        {/* Bottom Editorial Hero Index Row (Matches Reference: 01 — 02 03 | ↓ | Scroll to explore) */}
+        <div className="relative z-20 max-w-[1440px] w-full mx-auto px-4 sm:px-8 lg:px-12 pb-6 flex items-center justify-between text-[11.5px] font-medium text-slate-600">
+          <div className="flex items-center gap-3 tabular-nums">
+            <span className="font-bold text-[#071636]">01</span>
+            <span className="w-5 h-px bg-slate-400" />
+            <span className="text-slate-400">02</span>
+            <span className="text-slate-400">03</span>
+          </div>
+
+          <button
+            type="button"
+            onClick={scrollToNext}
+            aria-label="Scroll to loan services"
+            className="w-8 h-12 rounded-full border border-slate-400/50 bg-white/45 backdrop-blur-sm flex items-center justify-center text-[#071636] hover:border-[#0A46A3] hover:bg-white transition-all cursor-pointer group"
+          >
+            <ArrowDown className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-y-1" />
+          </button>
+
+          <button
+            type="button"
+            onClick={scrollToNext}
+            className="hover:text-[#0A46A3] transition-colors cursor-pointer"
+          >
+            Scroll to explore
+          </button>
         </div>
       </div>
 
-      {/* Bottom Banking Partner Strip */}
+      {/* Banking Partners Marquee anchored cleanly below the Hero Mist */}
       <PartnerMarquee />
     </section>
   );
