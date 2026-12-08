@@ -237,8 +237,17 @@ export const Navbar: React.FC<NavbarProps> = ({
           })}
         </nav>
 
-        {/* Right Primary CTA + Mobile Hamburger */}
-        <div className="flex items-center gap-2.5">
+        {/* Right Primary CTA + Mobile Quick Call & Hamburger */}
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => onOpenConsult('Mobile Header Inquiry')}
+            className="sm:hidden inline-flex items-center gap-1.5 rounded-full bg-[#0A46A3] text-white text-[12px] font-semibold px-3.5 py-2 shadow-sm cursor-pointer"
+          >
+            <Phone className="w-3 h-3" />
+            <span>Expert</span>
+          </button>
+
           <button
             type="button"
             onClick={() => onOpenConsult('Talk to an Expert')}

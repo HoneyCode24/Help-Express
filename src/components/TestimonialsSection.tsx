@@ -116,52 +116,84 @@ export const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({
             </p>
           </div>
 
-          {/* RIGHT COLUMN: Clean Asymmetric 2D Quote Cards */}
-          <div className="lg:col-span-8 space-y-6">
-            <motion.blockquote
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.25 }}
-              transition={{ duration: 0.55 }}
-              className="lg:w-[82%] lg:ml-auto rounded-[24px] bg-white/95 border border-[#DCE5F5] shadow-[0_18px_48px_rgba(7,22,54,0.06)] p-6 sm:p-10"
-            >
-              <span className="font-serif text-[40px] sm:text-[44px] leading-none text-[#C5D6F2] block">
-                “
-              </span>
-              <p className="mt-1 font-serif text-[19px] sm:text-[24px] leading-[1.4] text-[#071636]">
-                {CLIENT_EXPERIENCES[0].quote}
-              </p>
-              <footer className="mt-6 flex items-center gap-2.5 text-[11.5px] font-semibold tracking-[0.16em] text-slate-600 uppercase">
-                <span className="w-5 h-px bg-[#2563EB]" />
-                <span>{CLIENT_EXPERIENCES[0].author}</span>
-              </footer>
-            </motion.blockquote>
+          {/* RIGHT COLUMN: Mobile Snap-Swipe Carousel + Desktop Asymmetric Grid */}
+          <div className="lg:col-span-8">
+            {/* Mobile Snap Carousel (<md) */}
+            <div className="md:hidden">
+              <div className="flex items-center justify-between text-[11px] font-semibold uppercase tracking-[0.16em] text-[#0A46A3] mb-3">
+                <span>Client Stories</span>
+                <span>Swipe →</span>
+              </div>
+              <div className="flex gap-4 overflow-x-auto snap-x snap-mandatory pb-3 -mx-4 px-4">
+                {CLIENT_EXPERIENCES.map((item) => (
+                  <blockquote
+                    key={item.id}
+                    className="w-[84vw] sm:w-[68vw] shrink-0 snap-center rounded-[22px] bg-white border border-[#DCE5F5] shadow-[0_12px_32px_rgba(7,22,54,0.06)] p-6 flex flex-col justify-between"
+                  >
+                    <div>
+                      <span className="font-serif text-[34px] leading-none text-[#C5D6F2] block">
+                        “
+                      </span>
+                      <p className="mt-1 font-serif text-[17.5px] leading-[1.45] text-[#071636]">
+                        {item.quote}
+                      </p>
+                    </div>
+                    <footer className="mt-6 flex items-center gap-2.5 text-[11px] font-semibold tracking-[0.16em] text-slate-600 uppercase">
+                      <span className="w-5 h-px bg-[#2563EB]" />
+                      <span>{item.author}</span>
+                    </footer>
+                  </blockquote>
+                ))}
+              </div>
+            </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {CLIENT_EXPERIENCES.slice(1).map((item, idx) => (
-                <motion.blockquote
-                  key={item.id}
-                  initial={{ opacity: 0, y: 18 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.25 }}
-                  transition={{ duration: 0.55, delay: 0.1 + idx * 0.08 }}
-                  className="rounded-[24px] bg-white/95 border border-[#DCE5F5] shadow-[0_14px_40px_rgba(7,22,54,0.05)] p-6 sm:p-8 flex flex-col justify-between"
-                >
-                  <div>
-                    <span className="font-serif text-[36px] leading-none text-[#C5D6F2] block">
-                      “
-                    </span>
-                    <p className="mt-1 font-serif text-[17px] sm:text-[17.5px] leading-[1.45] text-[#071636]">
-                      {item.quote}
-                    </p>
-                  </div>
+            {/* Tablet & Desktop Asymmetric Editorial Quote Cards (md+) */}
+            <div className="hidden md:block space-y-6">
+              <motion.blockquote
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.25 }}
+                transition={{ duration: 0.55 }}
+                className="lg:w-[82%] lg:ml-auto rounded-[24px] bg-white/95 border border-[#DCE5F5] shadow-[0_18px_48px_rgba(7,22,54,0.06)] p-8 sm:p-10"
+              >
+                <span className="font-serif text-[44px] leading-none text-[#C5D6F2] block">
+                  “
+                </span>
+                <p className="mt-1 font-serif text-[21px] sm:text-[24px] leading-[1.4] text-[#071636]">
+                  {CLIENT_EXPERIENCES[0].quote}
+                </p>
+                <footer className="mt-6 flex items-center gap-2.5 text-[11.5px] font-semibold tracking-[0.16em] text-slate-600 uppercase">
+                  <span className="w-5 h-px bg-[#2563EB]" />
+                  <span>{CLIENT_EXPERIENCES[0].author}</span>
+                </footer>
+              </motion.blockquote>
 
-                  <footer className="mt-6 flex items-center gap-2.5 text-[11px] font-semibold tracking-[0.16em] text-slate-600 uppercase">
-                    <span className="w-5 h-px bg-[#2563EB]" />
-                    <span>{item.author}</span>
-                  </footer>
-                </motion.blockquote>
-              ))}
+              <div className="grid grid-cols-2 gap-6">
+                {CLIENT_EXPERIENCES.slice(1).map((item, idx) => (
+                  <motion.blockquote
+                    key={item.id}
+                    initial={{ opacity: 0, y: 18 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.25 }}
+                    transition={{ duration: 0.55, delay: 0.1 + idx * 0.08 }}
+                    className="rounded-[24px] bg-white/95 border border-[#DCE5F5] shadow-[0_14px_40px_rgba(7,22,54,0.05)] p-7 sm:p-8 flex flex-col justify-between"
+                  >
+                    <div>
+                      <span className="font-serif text-[36px] leading-none text-[#C5D6F2] block">
+                        “
+                      </span>
+                      <p className="mt-1 font-serif text-[17.5px] leading-[1.45] text-[#071636]">
+                        {item.quote}
+                      </p>
+                    </div>
+
+                    <footer className="mt-6 flex items-center gap-2.5 text-[11px] font-semibold tracking-[0.16em] text-slate-600 uppercase">
+                      <span className="w-5 h-px bg-[#2563EB]" />
+                      <span>{item.author}</span>
+                    </footer>
+                  </motion.blockquote>
+                ))}
+              </div>
             </div>
           </div>
         </div>

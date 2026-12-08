@@ -103,14 +103,14 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         </svg>
 
         {/* Main 3-Column Editorial Hero Stage */}
-        <div className="relative z-10 flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-8 lg:px-12 py-6 lg:py-8 grid grid-cols-1 lg:grid-cols-12 items-center gap-10 lg:gap-0">
+        <div className="relative z-10 flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-8 lg:px-12 py-4 sm:py-6 lg:py-8 grid grid-cols-1 lg:grid-cols-12 items-center gap-7 sm:gap-10 lg:gap-0">
           {/* LEFT COLUMN: Monumental Big Display Typography */}
           <div className="lg:col-span-4 relative z-10 flex flex-col items-start text-left">
             <motion.p
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, ease: EASE_OUT_EXPO }}
-              className="text-[10.5px] font-semibold uppercase tracking-[0.26em] text-slate-600 mb-4"
+              className="text-[10px] sm:text-[10.5px] font-semibold uppercase tracking-[0.24em] text-slate-600 mb-3 sm:mb-4"
             >
               Secure &nbsp;•&nbsp; Transparent &nbsp;•&nbsp; Fast
             </motion.p>
@@ -151,13 +151,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
             {/* Mobile & Tablet Cohesive Big Headline */}
             <div className="lg:hidden w-full">
-              <p className="font-editorial italic text-[42px] sm:text-[54px] leading-[0.9] text-[#0A46A3]">
+              <p className="font-editorial italic text-[38px] sm:text-[54px] leading-[0.9] text-[#0A46A3]">
                 Your
               </p>
-              <h1 className="font-serif text-[54px] sm:text-[76px] leading-[0.9] tracking-[-0.04em] font-medium bg-gradient-to-br from-[#071636] via-[#0B2D6E] to-[#0A46A3] bg-clip-text text-transparent pb-1">
+              <h1 className="font-serif text-[46px] sm:text-[74px] leading-[0.92] tracking-[-0.04em] font-medium bg-gradient-to-br from-[#071636] via-[#0B2D6E] to-[#0A46A3] bg-clip-text text-transparent pb-1">
                 Financial Goals.
               </h1>
-              <p className="font-editorial italic text-[32px] sm:text-[42px] leading-[1.05] text-[#0A46A3] font-semibold mt-1">
+              <p className="font-editorial italic text-[28px] sm:text-[42px] leading-[1.05] text-[#0A46A3] font-semibold mt-0.5">
                 Our Priority.
               </p>
             </div>
@@ -177,12 +177,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.65, ease: EASE_OUT_EXPO, delay: 0.32 }}
-              className="mt-7 flex flex-wrap items-center gap-4 relative z-30"
+              className="mt-5 sm:mt-7 w-full sm:w-auto flex flex-col sm:flex-row sm:items-center gap-3.5 sm:gap-4 relative z-30"
             >
               <button
                 type="button"
                 onClick={onExploreLoans}
-                className="inline-flex items-center gap-2.5 rounded-full bg-[#071636] hover:bg-[#0A46A3] text-white text-[13.5px] font-medium px-6 py-3.5 shadow-[0_14px_30px_rgba(7,22,54,0.22)] transition-all duration-200 hover:-translate-y-0.5 cursor-pointer group overflow-hidden"
+                className="w-full sm:w-auto justify-center inline-flex items-center gap-2.5 rounded-full bg-[#071636] hover:bg-[#0A46A3] text-white text-[13.5px] font-medium px-6 py-3.5 shadow-[0_14px_30px_rgba(7,22,54,0.22)] transition-all duration-200 hover:-translate-y-0.5 cursor-pointer group overflow-hidden"
               >
                 <span>Explore Loan Options</span>
                 <span className="relative w-4 h-4 overflow-hidden inline-flex items-center justify-center">
@@ -245,7 +245,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, ease: EASE_OUT_EXPO, delay: 0.34 }}
-              className="lg:mt-8 w-full max-w-[295px] rounded-2xl bg-white/75 backdrop-blur-md border border-white/85 shadow-[0_16px_40px_rgba(7,22,54,0.08)] p-4.5 text-left space-y-3.5 relative z-30"
+              className="lg:mt-8 w-full sm:max-w-[340px] lg:max-w-[295px] rounded-2xl bg-white/80 backdrop-blur-md border border-white/90 shadow-[0_16px_40px_rgba(7,22,54,0.08)] p-4 sm:p-4.5 text-left grid grid-cols-1 gap-3 relative z-30"
             >
               <div className="flex items-center gap-3">
                 <span className="w-8 h-8 rounded-xl bg-white border border-slate-200/80 flex items-center justify-center text-[#0A46A3] shrink-0 shadow-2xs">

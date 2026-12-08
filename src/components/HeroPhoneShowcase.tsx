@@ -128,15 +128,15 @@ export const HeroPhoneShowcase: React.FC<HeroPhoneShowcaseProps> = ({
       />
 
       <motion.div
-        initial={{ opacity: 0, y: 28, rotateZ: 7 }}
-        animate={{ opacity: 1, y: 0, rotateZ: 5 }}
+        initial={{ opacity: 0, y: 28, rotateZ: 5 }}
+        animate={{ opacity: 1, y: 0, rotateZ: 3.5 }}
         transition={{ duration: 0.9, ease: [0.16, 1, 0.3, 1], delay: 0.14 }}
         style={{
           rotateY,
           rotateX,
           transformStyle: 'preserve-3d',
         }}
-        className="relative w-[312px] sm:w-[340px] lg:w-[356px]"
+        className="relative w-[290px] max-w-[85vw] sm:w-[340px] lg:w-[356px] sm:rotate-[1.5deg]"
       >
         {/* Simulated Right-Side Extruded Titanium Chassis Thickness */}
         <div

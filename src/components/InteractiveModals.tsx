@@ -52,7 +52,7 @@ export const ConsultModal: React.FC<ConsultModalProps> = ({
             exit={{ opacity: 0, y: 16, scale: 0.96 }}
             transition={{ duration: 0.25 }}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-lg rounded-3xl bg-white border border-slate-200 shadow-2xl overflow-hidden"
+            className="w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-3xl bg-white border border-slate-200 shadow-2xl"
           >
             <div className="px-7 pt-6 pb-5 bg-gradient-to-br from-[#071636] to-[#0A46A3] text-white flex items-start justify-between gap-4">
               <div>
@@ -213,7 +213,7 @@ export const HowItWorksModal: React.FC<HowItWorksModalProps> = ({
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 16, scale: 0.96 }}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-2xl rounded-3xl bg-white border border-slate-200 shadow-2xl p-7 sm:p-9"
+            className="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-3xl bg-white border border-slate-200 shadow-2xl p-5 sm:p-9"
           >
             <div className="flex items-start justify-between gap-4 pb-5 border-b border-slate-100">
               <div>
@@ -328,7 +328,7 @@ export const LegalInfoModal: React.FC<{
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 12, scale: 0.96 }}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-lg rounded-3xl bg-white border border-slate-200 shadow-2xl p-7"
+            className="w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-3xl bg-white border border-slate-200 shadow-2xl p-6 sm:p-7"
           >
             <div className="flex items-start justify-between gap-4 pb-4 border-b border-slate-100">
               <div>

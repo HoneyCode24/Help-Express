@@ -19,10 +19,10 @@ const CHAPTER_PARTNERS: Record<string, string[]> = {
 };
 
 const SHORT_PILL_LABEL: Record<string, string> = {
-  'personal-loan': '01 · Personal',
-  'business-loan': '02 · Business',
-  'home-loan': '03 · Home',
-  lap: '04 · LAP',
+  'personal-loan': 'Personal',
+  'business-loan': 'Business',
+  'home-loan': 'Home',
+  lap: 'LAP',
 };
 
 /**
@@ -167,8 +167,8 @@ export const LoanCategories: React.FC<LoanCategoriesProps> = ({
           </p>
         </div>
 
-        {/* MOBILE / TABLET TAB PILLS (<lg) */}
-        <div className="mt-8 lg:hidden flex flex-wrap gap-2">
+        {/* MOBILE / TABLET 2x2 SEGMENTED CHAPTER SELECTOR (<lg) */}
+        <div className="mt-7 lg:hidden grid grid-cols-2 gap-2.5">
           {LOAN_CHAPTERS.map((chapter) => {
             const isActive = activeId === chapter.id;
             return (
@@ -176,13 +176,31 @@ export const LoanCategories: React.FC<LoanCategoriesProps> = ({
                 key={chapter.id}
                 type="button"
                 onClick={() => setSelectedId(chapter.id)}
-                className={`px-4 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer border ${
+                className={`text-left px-3.5 py-3 rounded-2xl transition-all cursor-pointer border flex flex-col justify-between ${
                   isActive
-                    ? 'bg-[#071636] border-[#071636] text-white shadow-sm'
-                    : 'bg-white border-[#D4DFEF] text-slate-700'
+                    ? 'bg-[#071636] border-[#071636] text-white shadow-md'
+                    : 'bg-white border-[#D4DFEF] text-[#071636]'
                 }`}
               >
-                {SHORT_PILL_LABEL[chapter.id]}
+                <div className="flex items-center justify-between w-full">
+                  <span
+                    className={`font-serif text-sm font-semibold tabular-nums ${
+                      isActive ? 'text-[#7DD3FC]' : 'text-slate-400'
+                    }`}
+                  >
+                    {chapter.number}
+                  </span>
+                  <span
+                    className={`text-[10.5px] font-bold tabular-nums ${
+                      isActive ? 'text-blue-100' : 'text-[#0A46A3]'
+                    }`}
+                  >
+                    {chapter.startingRate}+
+                  </span>
+                </div>
+                <span className="mt-1 font-serif text-[17px] font-medium leading-tight">
+                  {SHORT_PILL_LABEL[chapter.id]}
+                </span>
               </button>
             );
           })}
@@ -269,7 +287,7 @@ export const LoanCategories: React.FC<LoanCategoriesProps> = ({
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -8 }}
                 transition={{ duration: 0.28, ease: EASE_OUT_EXPO }}
-                className="relative h-full rounded-[26px] bg-white border border-[#D4DFEF] shadow-[0_24px_65px_-14px_rgba(7,22,54,0.09)] p-6 sm:p-10 flex flex-col justify-between overflow-hidden"
+                className="relative h-full rounded-[24px] sm:rounded-[26px] bg-white border border-[#D4DFEF] shadow-[0_24px_65px_-14px_rgba(7,22,54,0.09)] p-5 sm:p-10 flex flex-col justify-between overflow-hidden"
               >
                 {/* Cobalt-to-Sapphire Tech Accent Rule */}
                 <span
@@ -303,35 +321,35 @@ export const LoanCategories: React.FC<LoanCategoriesProps> = ({
                     {activeChapter.description}
                   </p>
 
-                  {/* 3-Column Crisp Light Metrics Strip */}
-                  <div className="mt-7 grid grid-cols-1 sm:grid-cols-3 gap-4 rounded-2xl bg-[#F5F8FF] border border-[#E2EAF7] p-4 sm:p-5">
+                  {/* 3-Column Crisp Light Metrics Strip (stays 3-col on mobile) */}
+                  <div className="mt-6 grid grid-cols-3 gap-2.5 sm:gap-4 rounded-2xl bg-[#F5F8FF] border border-[#E2EAF7] p-3.5 sm:p-5">
                     <div>
-                      <p className="text-[10.5px] font-semibold uppercase tracking-wider text-slate-500">
+                      <p className="text-[9.5px] sm:text-[10.5px] font-semibold uppercase tracking-wider text-slate-500">
                         Starting ROI
                       </p>
-                      <p className="mt-1 font-serif text-[26px] font-semibold text-[#0A46A3] tabular-nums leading-none">
+                      <p className="mt-1 font-serif text-[18px] sm:text-[26px] font-semibold text-[#0A46A3] tabular-nums leading-none">
                         {activeChapter.startingRate}
-                        <span className="font-sans text-xs font-normal text-slate-500">
+                        <span className="font-sans text-[10px] sm:text-xs font-normal text-slate-500 hidden sm:inline">
                           {' '}
                           p.a.*
                         </span>
                       </p>
                     </div>
 
-                    <div className="sm:border-l sm:border-[#DCE5F2] sm:pl-4">
-                      <p className="text-[10.5px] font-semibold uppercase tracking-wider text-slate-500">
-                        Max Funding
+                    <div className="border-l border-[#DCE5F2] pl-2.5 sm:pl-4">
+                      <p className="text-[9.5px] sm:text-[10.5px] font-semibold uppercase tracking-wider text-slate-500">
+                        Max Limit
                       </p>
-                      <p className="mt-1 font-serif text-[26px] font-semibold text-[#071636] tabular-nums leading-none">
+                      <p className="mt-1 font-serif text-[18px] sm:text-[26px] font-semibold text-[#071636] tabular-nums leading-none">
                         {activeChapter.maxFunding}
                       </p>
                     </div>
 
-                    <div className="sm:border-l sm:border-[#DCE5F2] sm:pl-4">
-                      <p className="text-[10.5px] font-semibold uppercase tracking-wider text-slate-500">
-                        Avg. Sanction
+                    <div className="border-l border-[#DCE5F2] pl-2.5 sm:pl-4">
+                      <p className="text-[9.5px] sm:text-[10.5px] font-semibold uppercase tracking-wider text-slate-500">
+                        Sanction
                       </p>
-                      <p className="mt-1 font-serif text-[26px] font-semibold text-[#2563EB] tabular-nums leading-none">
+                      <p className="mt-1 font-serif text-[18px] sm:text-[26px] font-semibold text-[#2563EB] tabular-nums leading-none">
                         {activeChapter.turnaround}
                       </p>
                     </div>
@@ -372,15 +390,15 @@ export const LoanCategories: React.FC<LoanCategoriesProps> = ({
                 </div>
 
                 {/* Bottom Actions */}
-                <div className="relative z-10 mt-8 pt-6 border-t border-slate-100 flex flex-wrap items-center justify-between gap-4">
-                  <div className="flex flex-wrap items-center gap-3">
+                <div className="relative z-10 mt-7 pt-5 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <div className="grid grid-cols-2 sm:flex sm:items-center gap-2.5 sm:gap-3 w-full sm:w-auto">
                     <button
                       type="button"
                       onClick={() => onSimulateProduct(activeChapter)}
-                      className="inline-flex items-center gap-2.5 rounded-full bg-[#0A46A3] hover:bg-[#07357D] text-white text-[13.5px] font-medium px-6 py-3 shadow-[0_12px_26px_rgba(10,70,163,0.24)] transition-all duration-200 hover:-translate-y-0.5 cursor-pointer group overflow-hidden"
+                      className="justify-center inline-flex items-center gap-2 rounded-full bg-[#0A46A3] hover:bg-[#07357D] text-white text-[13px] sm:text-[13.5px] font-medium px-4 sm:px-6 py-3 shadow-[0_12px_26px_rgba(10,70,163,0.24)] transition-all duration-200 hover:-translate-y-0.5 cursor-pointer group overflow-hidden"
                     >
                       <span>Simulate EMI</span>
-                      <span className="relative w-4 h-4 overflow-hidden inline-flex items-center justify-center">
+                      <span className="relative w-3.5 h-3.5 overflow-hidden hidden sm:inline-flex items-center justify-center">
                         <ArrowRight className="w-3.5 h-3.5 absolute transition-transform duration-300 group-hover:translate-x-4" />
                         <ArrowRight className="w-3.5 h-3.5 absolute -translate-x-4 transition-transform duration-300 group-hover:translate-x-0" />
                       </span>
@@ -389,13 +407,13 @@ export const LoanCategories: React.FC<LoanCategoriesProps> = ({
                     <button
                       type="button"
                       onClick={() => onConsultProduct(activeChapter)}
-                      className="inline-flex items-center rounded-full border border-[#CBD6EA] bg-white hover:border-[#0A46A3] text-[#071636] text-[13.5px] font-semibold px-5 py-3 transition-colors cursor-pointer"
+                      className="justify-center inline-flex items-center rounded-full border border-[#CBD6EA] bg-white hover:border-[#0A46A3] text-[#071636] text-[13px] sm:text-[13.5px] font-semibold px-4 sm:px-5 py-3 transition-colors cursor-pointer"
                     >
                       Check Eligibility
                     </button>
                   </div>
 
-                  <span className="text-[11px] text-slate-400">
+                  <span className="text-[11px] text-slate-400 text-center sm:text-right">
                     *Rates vary by CIBIL &amp; profile
                   </span>
                 </div>

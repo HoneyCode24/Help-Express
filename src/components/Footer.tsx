@@ -145,11 +145,11 @@ export const Footer: React.FC<FooterProps> = ({
                 zero-obligation screening across all 11 partner banks.
               </p>
 
-              <div className="flex flex-wrap items-center gap-4">
+              <div className="w-full lg:w-auto flex flex-col sm:flex-row sm:items-center gap-3.5 sm:gap-4">
                 <button
                   type="button"
                   onClick={() => onOpenConsult('Final Footer Consultation')}
-                  className="inline-flex items-center gap-2.5 rounded-full bg-[#0A46A3] hover:bg-[#07357D] text-white text-[15px] font-semibold px-7 py-4 shadow-[0_14px_30px_rgba(10,70,163,0.26)] transition-all duration-200 hover:-translate-y-0.5 cursor-pointer group overflow-hidden"
+                  className="w-full sm:w-auto justify-center inline-flex items-center gap-2.5 rounded-full bg-[#0A46A3] hover:bg-[#07357D] text-white text-[15px] font-semibold px-7 py-4 shadow-[0_14px_30px_rgba(10,70,163,0.26)] transition-all duration-200 hover:-translate-y-0.5 cursor-pointer group overflow-hidden"
                 >
                   <span>Start Free Eligibility Check</span>
                   <span className="relative w-4 h-4 overflow-hidden inline-flex items-center justify-center">
@@ -160,7 +160,7 @@ export const Footer: React.FC<FooterProps> = ({
 
                 <a
                   href="tel:+911352698000"
-                  className="inline-flex items-center gap-2.5 rounded-full border border-[#CBD6EA] bg-[#F6F9FE] hover:border-[#0A46A3] hover:bg-white text-[#071636] text-[15px] font-semibold px-6 py-4 transition-colors tabular-nums"
+                  className="w-full sm:w-auto justify-center inline-flex items-center gap-2.5 rounded-full border border-[#CBD6EA] bg-[#F6F9FE] hover:border-[#0A46A3] hover:bg-white text-[#071636] text-[15px] font-semibold px-6 py-4 transition-colors tabular-nums"
                 >
                   <Phone className="w-4 h-4 text-[#0A46A3]" />
                   <span>+91 135 269 8000</span>
@@ -171,7 +171,7 @@ export const Footer: React.FC<FooterProps> = ({
         </motion.div>
 
         {/* STAGE 2: HIGH-READABILITY EDITORIAL DIRECTORY + NEWSLETTER CARD */}
-        <div className="py-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8">
+        <div className="py-12 sm:py-16 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8">
           {/* Brand Lockup + Selaqui Address */}
           <div className="lg:col-span-4">
             <BrandLockup showTagline size="lg" />
@@ -198,13 +198,14 @@ export const Footer: React.FC<FooterProps> = ({
             </div>
           </div>
 
-          {/* LOANS */}
-          <div className="lg:col-span-2">
+          {/* LOANS + COMPANY side-by-side on mobile */}
+          <div className="lg:col-span-4 grid grid-cols-2 gap-8">
+          <div>
             <h3 className="text-[13px] font-bold uppercase tracking-[0.18em] text-[#071636]">
               Loans
             </h3>
             <span className="block w-6 h-[2px] bg-[#2563EB] mt-2 mb-5" />
-            <ul className="space-y-3 text-[15.5px] sm:text-[16px] font-medium text-slate-600">
+            <ul className="space-y-3 text-[15px] sm:text-[16px] font-medium text-slate-600">
               {[
                 { id: 'personal-loan', label: 'Personal Loan' },
                 { id: 'business-loan', label: 'Business Loan' },
@@ -215,10 +216,10 @@ export const Footer: React.FC<FooterProps> = ({
                   <button
                     type="button"
                     onClick={() => onSelectLoanProduct(item.id)}
-                    className="inline-flex items-center gap-1 hover:text-[#0A46A3] transition-colors cursor-pointer group"
+                    className="inline-flex items-center gap-1 hover:text-[#0A46A3] transition-colors cursor-pointer group text-left"
                   >
                     <span>{item.label}</span>
-                    <ArrowUpRight className="w-3.5 h-3.5 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all" />
+                    <ArrowUpRight className="w-3.5 h-3.5 opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-all hidden sm:inline" />
                   </button>
                 </li>
               ))}
@@ -226,12 +227,12 @@ export const Footer: React.FC<FooterProps> = ({
           </div>
 
           {/* COMPANY & TOOLS */}
-          <div className="lg:col-span-2">
+          <div>
             <h3 className="text-[13px] font-bold uppercase tracking-[0.18em] text-[#071636]">
               Company
             </h3>
             <span className="block w-6 h-[2px] bg-[#2563EB] mt-2 mb-5" />
-            <ul className="space-y-3 text-[15.5px] sm:text-[16px] font-medium text-slate-600">
+            <ul className="space-y-3 text-[15px] sm:text-[16px] font-medium text-slate-600">
               <li>
                 <a href="#calculator" className="hover:text-[#0A46A3] transition-colors">
                   EMI Calculator
@@ -257,6 +258,7 @@ export const Footer: React.FC<FooterProps> = ({
                 </button>
               </li>
             </ul>
+          </div>
           </div>
 
           {/* STAY UPDATED CARD */}

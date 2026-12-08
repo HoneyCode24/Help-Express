@@ -120,7 +120,7 @@ export const ProcessSection: React.FC<ProcessSectionProps> = ({ onOpenConsult })
           <span className="hidden sm:inline">Scroll-Synced Journey · Since 2018</span>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-12 items-start">
+        <div className="mt-8 sm:mt-12 grid grid-cols-1 lg:grid-cols-12 gap-9 lg:gap-12 items-start">
           {/* LEFT STICKY EDITORIAL COLUMN + LIVE SCROLL STAGE HUD */}
           <div className="lg:col-span-5 lg:sticky lg:top-28">
             <div className="relative">
@@ -209,11 +209,11 @@ export const ProcessSection: React.FC<ProcessSectionProps> = ({ onOpenConsult })
               </div>
             </div>
 
-            <div className="mt-7 flex flex-wrap items-center gap-5">
+            <div className="mt-6 flex flex-col sm:flex-row sm:items-center gap-4 sm:gap-5">
               <button
                 type="button"
                 onClick={() => onOpenConsult('Talk to Our Team')}
-                className="inline-flex items-center gap-2.5 rounded-full bg-[#0A46A3] hover:bg-[#07357D] text-white text-[14px] font-medium px-6 py-3.5 shadow-[0_14px_30px_rgba(10,70,163,0.25)] transition-all duration-200 hover:-translate-y-0.5 cursor-pointer group overflow-hidden"
+                className="w-full sm:w-auto justify-center inline-flex items-center gap-2.5 rounded-full bg-[#0A46A3] hover:bg-[#07357D] text-white text-[14px] font-medium px-6 py-3.5 shadow-[0_14px_30px_rgba(10,70,163,0.25)] transition-all duration-200 hover:-translate-y-0.5 cursor-pointer group overflow-hidden"
               >
                 <span>Talk to our team</span>
                 <span className="relative w-4 h-4 overflow-hidden inline-flex items-center justify-center">
@@ -225,7 +225,7 @@ export const ProcessSection: React.FC<ProcessSectionProps> = ({ onOpenConsult })
               <button
                 type="button"
                 onClick={() => onOpenConsult('Dehradun Office Inquiry')}
-                className="inline-flex items-center gap-1.5 text-[13.5px] font-medium text-slate-600 hover:text-[#0A46A3] pl-4 border-l border-slate-300 cursor-pointer transition-colors"
+                className="inline-flex items-center justify-center sm:justify-start gap-1.5 text-[13.5px] font-medium text-slate-600 hover:text-[#0A46A3] sm:pl-4 sm:border-l border-slate-300 cursor-pointer transition-colors"
               >
                 <MapPin className="w-4 h-4 text-[#0A46A3]" />
                 <span>Selaqui, Dehradun</span>

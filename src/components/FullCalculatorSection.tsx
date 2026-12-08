@@ -151,10 +151,32 @@ export const FullCalculatorSection: React.FC<FullCalculatorSectionProps> = ({
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.15 }}
           transition={{ duration: 0.65, ease: EASE_OUT_EXPO }}
-          className="mt-10 rounded-[28px] bg-white border border-[#D4DFEF] shadow-[0_28px_80px_-16px_rgba(7,22,54,0.12)] overflow-hidden grid grid-cols-1 lg:grid-cols-12"
+          className="mt-8 sm:mt-10 rounded-[24px] sm:rounded-[28px] bg-white border border-[#D4DFEF] shadow-[0_28px_80px_-16px_rgba(7,22,54,0.12)] overflow-hidden grid grid-cols-1 lg:grid-cols-12"
         >
+          {/* MOBILE LIVE EMI HEADER STRIP (instant slider feedback on <lg) */}
+          <div className="lg:hidden bg-gradient-to-r from-[#071636] to-[#0A46A3] text-white px-5 py-4 flex items-center justify-between gap-3">
+            <div>
+              <p className="text-[9.5px] font-bold uppercase tracking-[0.18em] text-[#7DD3FC]">
+                Est. Monthly EMI
+              </p>
+              <p className="mt-0.5 font-serif text-[28px] font-semibold text-white tabular-nums leading-none">
+                {formatINR(emi.monthlyEmi)}
+                <span className="font-sans text-[11px] font-normal text-blue-200/80">
+                  {' '}
+                  /mo
+                </span>
+              </p>
+            </div>
+            <div className="text-right tabular-nums">
+              <p className="text-[10px] text-blue-200/80">Principal {emi.principalPercentage}%</p>
+              <p className="text-[12px] font-semibold text-[#7DD3FC]">
+                Total {formatCompactINR(emi.totalPayment)}
+              </p>
+            </div>
+          </div>
+
           {/* LEFT WORKBENCH: Precision Input Deck */}
-          <div className="lg:col-span-6 p-6 sm:p-9 lg:p-10 flex flex-col justify-between bg-white">
+          <div className="lg:col-span-6 p-5 sm:p-9 lg:p-10 flex flex-col justify-between bg-white">
             <div>
               {/* Loan Purpose Segmented Switcher */}
               <div className="flex items-center justify-between gap-2 mb-6">
@@ -345,7 +367,7 @@ export const FullCalculatorSection: React.FC<FullCalculatorSectionProps> = ({
           </div>
 
           {/* RIGHT WORKBENCH: Midnight Sapphire Live Output & Amortization Console */}
-          <div className="lg:col-span-6 bg-gradient-to-br from-[#071636] via-[#092152] to-[#0A46A3] text-white p-6 sm:p-9 lg:p-10 flex flex-col justify-between relative overflow-hidden">
+          <div className="lg:col-span-6 bg-gradient-to-br from-[#071636] via-[#092152] to-[#0A46A3] text-white p-5 sm:p-9 lg:p-10 flex flex-col justify-between relative overflow-hidden">
             {/* Subtle Radial Sapphire Glow */}
             <div
               aria-hidden="true"
