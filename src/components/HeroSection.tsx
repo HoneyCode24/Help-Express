@@ -60,7 +60,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         aria-hidden="true"
         className="pointer-events-none select-none hidden lg:flex items-center justify-center absolute inset-x-0 top-[16%] z-[5] overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_16%,black_84%,transparent)]"
       >
-        <span className="font-serif uppercase tracking-[-0.03em] text-[15.5vw] leading-none bg-gradient-to-b from-[#163454]/[0.075] via-[#264D73]/[0.035] to-transparent bg-clip-text text-transparent mix-blend-multiply whitespace-nowrap">
+        <span className="font-serif uppercase tracking-[-0.03em] text-[15.5vw] leading-none bg-gradient-to-b from-[#0A46A3]/[0.08] via-[#1D4ED8]/[0.035] to-transparent bg-clip-text text-transparent mix-blend-multiply whitespace-nowrap">
           Dehradun
         </span>
       </motion.div>
@@ -78,13 +78,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       <div className="relative z-20 max-w-[1440px] w-full mx-auto px-4 sm:px-8 lg:px-12 pt-1.5 sm:pt-2">
         <div className="flex items-center justify-between border-b border-slate-900/10 pb-2 text-[9.5px] sm:text-[10px] font-semibold uppercase tracking-[0.2em] text-slate-600/85">
           <span>30.36° N · Selaqui, Dehradun</span>
-          <span className="hidden sm:inline">Private &amp; MSME Loan Advisory · Est. 2018</span>
+          <span className="hidden sm:inline">Your Loan Destination · Est. 2018</span>
         </div>
       </div>
 
       {/* Main Responsive Stage */}
       <div className="relative flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-8 lg:px-12 py-6 lg:py-8 grid grid-cols-1 lg:grid-cols-12 items-center gap-8 lg:gap-0">
-        {/* LEFT COLUMN (Desktop Left + Unified Mobile Headline) */}
+        {/* LEFT COLUMN */}
         <div className="lg:col-span-4 relative z-10 flex flex-col items-start text-left">
           {/* Desktop Split Left ("Your Financial") */}
           <div className="hidden lg:block">
@@ -93,7 +93,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 initial={{ y: '110%' }}
                 animate={{ y: '0%' }}
                 transition={{ duration: 0.85, ease: EASE_OUT_EXPO }}
-                className="font-editorial italic font-normal text-[64px] xl:text-[72px] leading-[0.88] tracking-[-0.02em] text-[#0B4D35] pl-12"
+                className="font-editorial italic font-normal text-[64px] xl:text-[72px] leading-[0.88] tracking-[-0.02em] text-[#0A46A3] pl-12"
               >
                 Your
               </motion.p>
@@ -103,7 +103,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               <span
                 aria-hidden="true"
                 className="pointer-events-none select-none absolute left-[3px] top-[3px] font-serif text-[82px] xl:text-[106px] leading-[0.86] tracking-[-0.045em] font-medium whitespace-nowrap text-transparent"
-                style={{ WebkitTextStroke: '1px rgba(11, 77, 53, 0.16)' }}
+                style={{ WebkitTextStroke: '1px rgba(10, 70, 163, 0.16)' }}
               >
                 Financial
               </span>
@@ -112,7 +112,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   initial={{ y: '110%' }}
                   animate={{ y: '0%' }}
                   transition={{ duration: 0.9, ease: EASE_OUT_EXPO, delay: 0.07 }}
-                  className="font-serif text-[82px] xl:text-[106px] leading-[0.86] tracking-[-0.045em] font-medium whitespace-nowrap bg-gradient-to-br from-[#071121] via-[#102A43] to-[#0B4D35] bg-clip-text text-transparent pb-1.5"
+                  className="font-serif text-[82px] xl:text-[106px] leading-[0.86] tracking-[-0.045em] font-medium whitespace-nowrap bg-gradient-to-br from-[#071636] via-[#0B2D6E] to-[#0A46A3] bg-clip-text text-transparent pb-1.5"
                 >
                   Financial
                 </motion.h1>
@@ -120,41 +120,41 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             </div>
           </div>
 
-          {/* Mobile & Tablet Cohesive Unbroken Headline ("Your Financial Goals. Our Priority.") */}
+          {/* Mobile & Tablet Cohesive Headline */}
           <div className="lg:hidden w-full">
-            <p className="font-editorial italic text-[36px] sm:text-[48px] leading-[0.95] text-[#0B4D35]">
+            <p className="font-editorial italic text-[36px] sm:text-[48px] leading-[0.95] text-[#0A46A3]">
               Your
             </p>
-            <h1 className="font-serif text-[46px] sm:text-[66px] leading-[0.94] tracking-[-0.035em] font-medium bg-gradient-to-br from-[#071121] via-[#102A43] to-[#0B4D35] bg-clip-text text-transparent pb-1">
+            <h1 className="font-serif text-[46px] sm:text-[66px] leading-[0.94] tracking-[-0.035em] font-medium bg-gradient-to-br from-[#071636] via-[#0B2D6E] to-[#0A46A3] bg-clip-text text-transparent pb-1">
               Financial Goals.
             </h1>
-            <p className="font-editorial italic text-[36px] sm:text-[48px] leading-[1.02] text-[#0B4D35] font-semibold">
-              Our Priority<span className="text-[#D4A12A]">.</span>
+            <p className="font-editorial italic text-[36px] sm:text-[48px] leading-[1.02] text-[#0A46A3] font-semibold">
+              Our Priority<span className="text-[#2563EB]">.</span>
             </p>
             <svg viewBox="0 0 220 12" fill="none" className="w-40 sm:w-48 h-2.5 mt-0.5" aria-hidden="true">
               <path
                 d="M4 8.5C64 2.5 148 2.5 214 7.5"
-                stroke="#D4A12A"
+                stroke="#2563EB"
                 strokeWidth="2"
                 strokeLinecap="round"
               />
             </svg>
           </div>
 
-          {/* Self-drawing Gold Rule + Hinglish Tagline */}
+          {/* Self-drawing Cobalt Rule + Hinglish Tagline */}
           <div className="mt-4 flex items-stretch gap-3.5 relative z-30">
             <motion.span
               initial={{ scaleY: 0 }}
               animate={{ scaleY: 1 }}
               transition={{ duration: 0.65, ease: EASE_OUT_EXPO, delay: 0.28 }}
               style={{ transformOrigin: 'top' }}
-              className="w-[2px] bg-[#D4A12A] rounded-full shrink-0"
+              className="w-[2px] bg-[#2563EB] rounded-full shrink-0"
             />
             <motion.p
               initial={{ opacity: 0, x: -10 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.65, ease: EASE_OUT_EXPO, delay: 0.3 }}
-              className="font-editorial italic text-[22px] sm:text-[26px] text-[#0B1528] font-medium leading-snug"
+              className="font-editorial italic text-[22px] sm:text-[26px] text-[#071636] font-medium leading-snug"
             >
               Jaroorat aapki, saath humara.
             </motion.p>
@@ -180,7 +180,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             <button
               type="button"
               onClick={onExploreLoans}
-              className="inline-flex items-center gap-2.5 rounded-full bg-[#0B4D35] hover:bg-[#073826] text-white text-[14px] font-medium px-6 py-3.5 shadow-[0_14px_30px_rgba(11,77,53,0.22)] transition-all duration-200 hover:-translate-y-0.5 cursor-pointer group overflow-hidden"
+              className="inline-flex items-center gap-2.5 rounded-full bg-[#0A46A3] hover:bg-[#07357D] text-white text-[14px] font-medium px-6 py-3.5 shadow-[0_14px_30px_rgba(10,70,163,0.28)] transition-all duration-200 hover:-translate-y-0.5 cursor-pointer group overflow-hidden"
             >
               <span>Explore Loan Options</span>
               <span className="relative w-4 h-4 overflow-hidden inline-flex items-center justify-center">
@@ -192,17 +192,17 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             <button
               type="button"
               onClick={onWatchHowItWorks}
-              className="inline-flex items-center gap-2.5 text-[14px] font-medium text-[#0B1528] hover:text-[#0B4D35] transition-colors cursor-pointer group"
+              className="inline-flex items-center gap-2.5 text-[14px] font-medium text-[#071636] hover:text-[#0A46A3] transition-colors cursor-pointer group"
             >
-              <span className="w-10 h-10 rounded-full bg-white/95 border border-slate-200 shadow-sm flex items-center justify-center group-hover:border-[#0B4D35]/40 group-hover:scale-105 transition-all">
-                <Play className="w-3.5 h-3.5 fill-[#0B1528] text-[#0B1528] ml-0.5" />
+              <span className="w-10 h-10 rounded-full bg-white/95 border border-slate-200 shadow-sm flex items-center justify-center group-hover:border-[#0A46A3]/40 group-hover:scale-105 transition-all">
+                <Play className="w-3.5 h-3.5 fill-[#0A46A3] text-[#0A46A3] ml-0.5" />
               </span>
               <span>Watch How It Works</span>
             </button>
           </motion.div>
         </div>
 
-        {/* CENTER COLUMN: High-Contrast Loan Rate & Graph iPhone Showcase */}
+        {/* CENTER COLUMN: Cobalt Luxury-Tech iPhone Showcase */}
         <div className="lg:col-span-4 relative z-20 flex justify-center items-center">
           <HeroPhoneShowcase
             selectedProductId={selectedProductId}
@@ -211,13 +211,13 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           />
         </div>
 
-        {/* RIGHT COLUMN: Desktop Headline Closure + Responsive Firm Credentials Card */}
+        {/* RIGHT COLUMN: Desktop Headline Closure + Firm Credentials Card */}
         <div className="lg:col-span-4 relative z-10 flex flex-col items-center lg:items-end text-center lg:text-right">
           <div className="hidden lg:block lg:-ml-12 relative">
             <span
               aria-hidden="true"
               className="pointer-events-none select-none absolute left-[3px] top-[3px] font-serif text-[82px] xl:text-[106px] leading-[0.86] tracking-[-0.045em] font-medium text-transparent"
-              style={{ WebkitTextStroke: '1px rgba(11, 77, 53, 0.16)' }}
+              style={{ WebkitTextStroke: '1px rgba(10, 70, 163, 0.16)' }}
             >
               Goals.
             </span>
@@ -227,7 +227,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 initial={{ y: '110%' }}
                 animate={{ y: '0%' }}
                 transition={{ duration: 0.9, ease: EASE_OUT_EXPO, delay: 0.14 }}
-                className="font-serif text-[82px] xl:text-[106px] leading-[0.86] tracking-[-0.045em] font-medium bg-gradient-to-br from-[#071121] via-[#102A43] to-[#0B4D35] bg-clip-text text-transparent pb-1.5"
+                className="font-serif text-[82px] xl:text-[106px] leading-[0.86] tracking-[-0.045em] font-medium bg-gradient-to-br from-[#071636] via-[#0B2D6E] to-[#0A46A3] bg-clip-text text-transparent pb-1.5"
               >
                 Goals.
               </motion.p>
@@ -238,9 +238,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 initial={{ y: '110%' }}
                 animate={{ y: '0%' }}
                 transition={{ duration: 0.9, ease: EASE_OUT_EXPO, delay: 0.22 }}
-                className="font-editorial italic text-[54px] xl:text-[72px] leading-[0.98] text-[#0B4D35] font-semibold mt-0.5 whitespace-nowrap"
+                className="font-editorial italic text-[54px] xl:text-[72px] leading-[0.98] text-[#0A46A3] font-semibold mt-0.5 whitespace-nowrap"
               >
-                Our Priority<span className="text-[#D4A12A]">.</span>
+                Our Priority<span className="text-[#2563EB]">.</span>
               </motion.p>
               <motion.svg
                 initial={{ pathLength: 0, opacity: 0 }}
@@ -253,7 +253,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               >
                 <motion.path
                   d="M4 8.5C64 2.5 148 2.5 214 7.5"
-                  stroke="#D4A12A"
+                  stroke="#2563EB"
                   strokeWidth="2"
                   strokeLinecap="round"
                 />
@@ -266,25 +266,25 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, ease: EASE_OUT_EXPO, delay: 0.38 }}
-            className="lg:mt-7 w-full max-w-[360px] rounded-2xl bg-white/95 border border-[#D4DFEF] shadow-[0_16px_40px_rgba(11,21,40,0.08)] px-4 py-3 text-left relative z-30"
+            className="lg:mt-7 w-full max-w-[360px] rounded-2xl bg-white/95 border border-[#D4DFEF] shadow-[0_16px_40px_rgba(7,22,54,0.08)] px-4 py-3 text-left relative z-30"
           >
             <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-slate-100 text-[11.5px]">
-              <span className="inline-flex items-center gap-1.5 font-semibold text-[#0B1528]">
-                <Building2 className="w-3.5 h-3.5 text-[#0B4D35]" />
+              <span className="inline-flex items-center gap-1.5 font-semibold text-[#071636]">
+                <Building2 className="w-3.5 h-3.5 text-[#0A46A3]" />
                 11 Lending Partners
               </span>
               <span className="h-3.5 w-px bg-slate-200" />
-              <span className="inline-flex items-center gap-1.5 font-semibold text-[#0B1528]">
-                <CalendarCheck2 className="w-3.5 h-3.5 text-[#C99A2E]" />
+              <span className="inline-flex items-center gap-1.5 font-semibold text-[#071636]">
+                <CalendarCheck2 className="w-3.5 h-3.5 text-[#2563EB]" />
                 Since 2018
               </span>
             </div>
 
             <div className="pt-2.5 flex items-center gap-2">
-              <span className="w-6 h-6 rounded-full bg-[#0B4D35]/10 text-[#0B4D35] flex items-center justify-center shrink-0">
+              <span className="w-6 h-6 rounded-full bg-[#EFF6FF] text-[#0A46A3] flex items-center justify-center shrink-0">
                 <ShieldCheck className="w-3.5 h-3.5" />
               </span>
-              <p className="text-[11.5px] font-semibold text-[#0B1528]">
+              <p className="text-[11.5px] font-semibold text-[#071636]">
                 Direct Bank &amp; NBFC Desks{' '}
                 <span className="font-normal text-slate-500">· Zero Hidden Fees</span>
               </p>

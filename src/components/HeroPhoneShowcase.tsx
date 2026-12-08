@@ -82,8 +82,8 @@ const LOAN_GRAPH_DATA: Record<string, LoanGraphSpec> = {
 };
 
 /**
- * Straight-on 2D iPhone frame displaying a high-contrast Loan Rate Advantage
- * & 11-Bank Comparison Graph instead of a duplicate calculator.
+ * Luxury Tech Cobalt & Midnight Sapphire iPhone showcase displaying
+ * live matched loan rates and 11-bank interest-savings curve.
  */
 export const HeroPhoneShowcase: React.FC<HeroPhoneShowcaseProps> = ({
   selectedProductId,
@@ -100,38 +100,38 @@ export const HeroPhoneShowcase: React.FC<HeroPhoneShowcaseProps> = ({
       transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1], delay: 0.14 }}
       className="relative w-full max-w-[364px] sm:max-w-[388px]"
     >
-      {/* Brushed Titanium iPhone Outer Frame */}
-      <div className="relative rounded-[46px] p-[9px] bg-gradient-to-b from-[#232A36] via-[#0F141D] to-[#1E2531] shadow-[0_36px_85px_-14px_rgba(11,21,40,0.38),0_0_0_1px_rgba(255,255,255,0.35)_inset]">
+      {/* Space-Grade Brushed Titanium iPhone Frame */}
+      <div className="relative rounded-[46px] p-[9px] bg-gradient-to-b from-[#2A3346] via-[#0B1120] to-[#1D2638] shadow-[0_38px_90px_-14px_rgba(7,22,54,0.42),0_0_0_1px_rgba(255,255,255,0.35)_inset]">
         {/* Side Hardware Buttons */}
         <span
           aria-hidden="true"
-          className="absolute -left-[2.5px] top-24 w-[2.5px] h-7 rounded-l-full bg-slate-600"
+          className="absolute -left-[2.5px] top-24 w-[2.5px] h-7 rounded-l-full bg-slate-500"
         />
         <span
           aria-hidden="true"
-          className="absolute -left-[2.5px] top-36 w-[2.5px] h-11 rounded-l-full bg-slate-600"
+          className="absolute -left-[2.5px] top-36 w-[2.5px] h-11 rounded-l-full bg-slate-500"
         />
         <span
           aria-hidden="true"
-          className="absolute -right-[2.5px] top-32 w-[2.5px] h-14 rounded-r-full bg-slate-600"
+          className="absolute -right-[2.5px] top-32 w-[2.5px] h-14 rounded-r-full bg-slate-500"
         />
 
-        {/* High-Contrast Solid Display */}
+        {/* Crisp High-Contrast Inner Display */}
         <div className="relative rounded-[38px] bg-white overflow-hidden">
-          {/* Deep Forest Emerald Header Band */}
-          <div className="bg-[#073121] text-white px-6 pt-3 pb-3.5">
+          {/* Midnight Sapphire Luxury-Tech Header Band */}
+          <div className="bg-gradient-to-br from-[#071636] via-[#0A2558] to-[#0A46A3] text-white px-6 pt-3 pb-3.5">
             {/* Status Bar + Dynamic Island */}
             <div className="flex items-center justify-between pb-2.5">
               <span className="text-[10.5px] font-semibold text-white/90 tabular-nums">
                 9:41
               </span>
-              <div className="w-[104px] h-[24px] rounded-full bg-[#04070B] flex items-center justify-end px-2.5">
-                <span className="w-2.5 h-2.5 rounded-full bg-[#161D29] ring-1 ring-white/10" />
+              <div className="w-[104px] h-[24px] rounded-full bg-[#030711] flex items-center justify-end px-2.5">
+                <span className="w-2.5 h-2.5 rounded-full bg-[#131D33] ring-1 ring-white/10" />
               </div>
               <div className="flex items-center gap-1">
                 <span className="w-1 h-1 rounded-full bg-white/80" />
                 <span className="w-3 h-1.5 rounded-[2px] border border-white/80 p-[1px] flex">
-                  <span className="w-full h-full bg-[#E6C36A] rounded-[1px]" />
+                  <span className="w-full h-full bg-[#60A5FA] rounded-[1px]" />
                 </span>
               </div>
             </div>
@@ -146,8 +146,8 @@ export const HeroPhoneShowcase: React.FC<HeroPhoneShowcaseProps> = ({
                   Help Express
                 </span>
               </div>
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/12 border border-[#E6C36A]/40 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#F3D17A]">
-                <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+              <span className="inline-flex items-center gap-1.5 rounded-full bg-white/12 border border-[#60A5FA]/40 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#BAE6FD]">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#38BDF8]" />
                 11 Banks Live
               </span>
             </div>
@@ -156,7 +156,7 @@ export const HeroPhoneShowcase: React.FC<HeroPhoneShowcaseProps> = ({
             <div
               role="tablist"
               aria-label="Loan verticals"
-              className="mt-3.5 grid grid-cols-4 gap-1 p-1 rounded-xl bg-[#042116] border border-white/10"
+              className="mt-3.5 grid grid-cols-4 gap-1 p-1 rounded-xl bg-[#040E24]/70 border border-white/10"
             >
               {LOAN_CHAPTERS.map((chapter) => {
                 const active = selectedProductId === chapter.id;
@@ -169,8 +169,8 @@ export const HeroPhoneShowcase: React.FC<HeroPhoneShowcaseProps> = ({
                     onClick={() => onSelectChapter(chapter)}
                     className={`py-1.5 rounded-lg text-[10.5px] font-semibold transition-all duration-150 cursor-pointer ${
                       active
-                        ? 'bg-[#D4A12A] text-[#072116] shadow-sm'
-                        : 'text-emerald-100/80 hover:text-white'
+                        ? 'bg-white text-[#0A46A3] shadow-sm'
+                        : 'text-blue-100/80 hover:text-white'
                     }`}
                   >
                     {LOAN_GRAPH_DATA[chapter.id]?.tabLabel}
@@ -189,7 +189,7 @@ export const HeroPhoneShowcase: React.FC<HeroPhoneShowcaseProps> = ({
                   Best Matched ROI
                 </p>
                 <div className="mt-0.5 flex items-baseline gap-1.5">
-                  <span className="font-serif text-[34px] font-bold text-[#0B1528] tabular-nums leading-none tracking-tight">
+                  <span className="font-serif text-[34px] font-bold text-[#071636] tabular-nums leading-none tracking-tight">
                     {activeSpec.bestRate}
                   </span>
                   <span className="text-[12px] font-semibold text-slate-500">
@@ -198,8 +198,8 @@ export const HeroPhoneShowcase: React.FC<HeroPhoneShowcaseProps> = ({
                 </div>
               </div>
 
-              <span className="inline-flex items-center gap-1 rounded-full bg-[#E8F5EF] border border-[#0B4D35]/20 px-2.5 py-1 text-[10.5px] font-bold text-[#073121]">
-                <TrendingDown className="w-3 h-3 text-[#0B4D35]" />
+              <span className="inline-flex items-center gap-1 rounded-full bg-[#EFF6FF] border border-[#2563EB]/25 px-2.5 py-1 text-[10.5px] font-bold text-[#0A46A3]">
+                <TrendingDown className="w-3 h-3 text-[#2563EB]" />
                 {activeSpec.savingsTag}
               </span>
             </div>
@@ -208,15 +208,15 @@ export const HeroPhoneShowcase: React.FC<HeroPhoneShowcaseProps> = ({
               {activeSpec.subtitle}
             </p>
 
-            {/* 2D Interest Cost Curve Graph */}
-            <div className="mt-3.5 rounded-2xl bg-[#F5F8FD] border border-slate-200/90 p-3">
+            {/* 2D Cobalt Interest Cost Curve Graph */}
+            <div className="mt-3.5 rounded-2xl bg-[#F5F8FF] border border-[#DCE5F5] p-3">
               <div className="flex items-center justify-between text-[9.5px] font-semibold mb-1.5">
                 <span className="inline-flex items-center gap-1.5 text-slate-500">
                   <span className="w-3 border-t-2 border-dashed border-slate-400" />
                   Walk-in ({activeSpec.avgRateLabel})
                 </span>
-                <span className="inline-flex items-center gap-1.5 text-[#073121]">
-                  <span className="w-2 h-2 rounded-full bg-[#073121]" />
+                <span className="inline-flex items-center gap-1.5 text-[#0A46A3]">
+                  <span className="w-2 h-2 rounded-full bg-[#0A46A3]" />
                   Help Express Match
                 </span>
               </div>
@@ -227,18 +227,16 @@ export const HeroPhoneShowcase: React.FC<HeroPhoneShowcaseProps> = ({
                 aria-label="Interest savings curve comparing walk-in rate vs Help Express 11-bank match"
               >
                 <defs>
-                  <linearGradient id="he-graph-grad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#0B4D35" stopOpacity="0.24" />
-                    <stop offset="100%" stopColor="#0B4D35" stopOpacity="0.02" />
+                  <linearGradient id="he-cobalt-grad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stopColor="#2563EB" stopOpacity="0.25" />
+                    <stop offset="100%" stopColor="#2563EB" stopOpacity="0.02" />
                   </linearGradient>
                 </defs>
 
-                {/* Subtle Horizontal Ledger Grid Lines */}
-                <line x1="8" y1="24" x2="292" y2="24" stroke="#DCE5F2" strokeWidth="1" />
-                <line x1="8" y1="56" x2="292" y2="56" stroke="#DCE5F2" strokeWidth="1" />
-                <line x1="8" y1="88" x2="292" y2="88" stroke="#DCE5F2" strokeWidth="1" />
+                <line x1="8" y1="24" x2="292" y2="24" stroke="#DCE5F5" strokeWidth="1" />
+                <line x1="8" y1="56" x2="292" y2="56" stroke="#DCE5F5" strokeWidth="1" />
+                <line x1="8" y1="88" x2="292" y2="88" stroke="#DCE5F5" strokeWidth="1" />
 
-                {/* Walk-In Higher Interest Line */}
                 <motion.path
                   key={`mkt-${selectedProductId}`}
                   d={activeSpec.marketPath}
@@ -251,11 +249,10 @@ export const HeroPhoneShowcase: React.FC<HeroPhoneShowcaseProps> = ({
                   transition={{ duration: 0.55 }}
                 />
 
-                {/* Help Express Lowered Interest Area & Line */}
                 <motion.path
                   key={`area-${selectedProductId}`}
                   d={activeSpec.heArea}
-                  fill="url(#he-graph-grad)"
+                  fill="url(#he-cobalt-grad)"
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   transition={{ duration: 0.45 }}
@@ -264,7 +261,7 @@ export const HeroPhoneShowcase: React.FC<HeroPhoneShowcaseProps> = ({
                   key={`line-${selectedProductId}`}
                   d={activeSpec.hePath}
                   fill="none"
-                  stroke="#073121"
+                  stroke="#0A46A3"
                   strokeWidth="2.8"
                   strokeLinecap="round"
                   initial={{ pathLength: 0.25 }}
@@ -272,13 +269,12 @@ export const HeroPhoneShowcase: React.FC<HeroPhoneShowcaseProps> = ({
                   transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
                 />
 
-                {/* Gold Start & Emerald Optimized End Node */}
-                <circle cx="10" cy="30" r="3.5" fill="#D4A12A" />
+                <circle cx="10" cy="30" r="3.5" fill="#3B82F6" />
                 <circle
                   cx="290"
                   cy={activeSpec.hePath.slice(-2)}
                   r="4.5"
-                  fill="#073121"
+                  fill="#0A46A3"
                   stroke="#FFFFFF"
                   strokeWidth="2"
                 />
@@ -296,10 +292,10 @@ export const HeroPhoneShowcase: React.FC<HeroPhoneShowcaseProps> = ({
               {activeSpec.topBanks.map((bank) => (
                 <div
                   key={bank.code}
-                  className="rounded-xl bg-[#F8FAFD] border border-slate-200 px-3 py-2"
+                  className="rounded-xl bg-[#F8FAFF] border border-[#E2EAF7] px-3 py-2"
                 >
                   <div className="flex items-center justify-between">
-                    <span className="text-[10px] font-bold text-[#073121] tracking-tight">
+                    <span className="text-[10px] font-bold text-[#0A46A3] tracking-tight">
                       {bank.code}
                     </span>
                     <span className="text-[9.5px] font-semibold text-slate-500 tabular-nums">
@@ -309,7 +305,7 @@ export const HeroPhoneShowcase: React.FC<HeroPhoneShowcaseProps> = ({
                   <p className="mt-0.5 text-[11px] font-medium text-slate-600 truncate">
                     {bank.name}
                   </p>
-                  <p className="text-[13px] font-bold text-[#0B1528] tabular-nums">
+                  <p className="text-[13px] font-bold text-[#071636] tabular-nums">
                     {bank.rate}{' '}
                     <span className="text-[9.5px] font-normal text-slate-500">onwards</span>
                   </p>
@@ -317,20 +313,20 @@ export const HeroPhoneShowcase: React.FC<HeroPhoneShowcaseProps> = ({
               ))}
             </div>
 
-            {/* High-Contrast Dark Obsidian Action Dock */}
-            <div className="mt-3.5 rounded-2xl bg-[#0B1528] text-white p-3.5 shadow-[0_12px_28px_rgba(11,21,40,0.2)]">
+            {/* Midnight Sapphire Luxury-Tech Action Dock */}
+            <div className="mt-3.5 rounded-2xl bg-[#071636] text-white p-3.5 shadow-[0_12px_28px_rgba(7,22,54,0.22)]">
               <div className="flex items-center justify-between text-[11px]">
-                <span className="inline-flex items-center gap-1.5 text-emerald-300 font-semibold">
+                <span className="inline-flex items-center gap-1.5 text-[#7DD3FC] font-semibold">
                   <CheckCircle2 className="w-3.5 h-3.5" />
                   CIBIL-Safe Single Screening
                 </span>
-                <span className="text-slate-300 font-medium">11 Desks</span>
+                <span className="text-blue-200/75 font-medium">11 Desks</span>
               </div>
 
               <button
                 type="button"
                 onClick={onCheckEligibility}
-                className="mt-2.5 w-full py-2.5 px-4 rounded-full bg-[#D4A12A] hover:bg-[#E2B13B] text-[#072116] text-[12.5px] font-bold flex items-center justify-center gap-2 transition-colors cursor-pointer group overflow-hidden"
+                className="mt-2.5 w-full py-2.5 px-4 rounded-full bg-gradient-to-r from-[#2563EB] to-[#0A46A3] hover:from-[#1D4ED8] hover:to-[#07357D] text-white text-[12.5px] font-bold flex items-center justify-center gap-2 border border-white/15 transition-all cursor-pointer group overflow-hidden"
               >
                 <span>Compare My Loan Offers</span>
                 <span className="relative w-3.5 h-3.5 overflow-hidden inline-flex items-center justify-center">
@@ -350,4 +346,3 @@ export const HeroPhoneShowcase: React.FC<HeroPhoneShowcaseProps> = ({
     </motion.div>
   );
 };
-

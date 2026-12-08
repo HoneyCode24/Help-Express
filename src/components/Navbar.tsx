@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight, ChevronDown, MapPin, Menu, Phone, X } from 'lucide-react';
-import { BrandMark } from './BrandMark';
+import { BrandLockup } from './BrandMark';
 import { LOAN_CHAPTERS } from '../data/loansData';
 
 interface NavbarProps {
@@ -31,7 +31,6 @@ export const Navbar: React.FC<NavbarProps> = ({
     const onScroll = () => {
       setScrolled(window.scrollY > 36);
 
-      // Live scroll-spy so the gold pill underline follows section scroll
       const scrollPos = window.scrollY + 180;
       for (let i = NAV_ITEMS.length - 1; i >= 0; i--) {
         const el = document.getElementById(NAV_ITEMS[i].sectionId);
@@ -59,28 +58,23 @@ export const Navbar: React.FC<NavbarProps> = ({
     <header
       className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
         scrolled
-          ? 'py-3 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-[0_6px_24px_rgba(11,21,40,0.05)]'
+          ? 'py-3 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-[0_6px_24px_rgba(7,22,54,0.06)]'
           : 'py-4 sm:py-5 bg-transparent'
       }`}
     >
       <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 flex items-center justify-between gap-3">
-        {/* Brand + Location Anchor */}
-        <div className="flex items-center gap-3 relative">
+        {/* Brand Lockup + Location Anchor */}
+        <div className="flex items-center gap-3.5 relative">
           <a
             href="#hero"
             onClick={(e) => {
               e.preventDefault();
               handleLinkClick('home', '#hero');
             }}
-            className="flex items-center gap-2.5 group shrink-0"
+            className="transition-transform duration-300 hover:scale-[1.02] shrink-0"
+            aria-label="Help Express Home"
           >
-            <BrandMark
-              size={26}
-              className="transition-transform duration-300 group-hover:scale-105"
-            />
-            <span className="font-serif text-[20px] sm:text-[21px] tracking-tight font-semibold text-[#0B1528]">
-              Help Express
-            </span>
+            <BrandLockup size="md" />
           </a>
 
           <span className="hidden md:inline-block h-4 w-px bg-slate-900/15" />
@@ -88,10 +82,10 @@ export const Navbar: React.FC<NavbarProps> = ({
           <button
             type="button"
             onClick={() => setLocationOpen((prev) => !prev)}
-            className="hidden md:inline-flex items-center gap-1.5 text-[13px] font-medium text-slate-600 hover:text-[#0B4D35] transition-colors cursor-pointer rounded-full px-2.5 py-1 hover:bg-white/70 whitespace-nowrap"
+            className="hidden md:inline-flex items-center gap-1.5 text-[13px] font-medium text-slate-600 hover:text-[#0A46A3] transition-colors cursor-pointer rounded-full px-2.5 py-1 hover:bg-white/75 whitespace-nowrap"
             title="View Selaqui, Dehradun Advisory Desk"
           >
-            <MapPin className="w-3.5 h-3.5 text-[#0B4D35]" />
+            <MapPin className="w-3.5 h-3.5 text-[#0A46A3]" />
             <span>Selaqui, Dehradun</span>
           </button>
 
@@ -102,14 +96,14 @@ export const Navbar: React.FC<NavbarProps> = ({
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: 6 }}
                 transition={{ duration: 0.18 }}
-                className="hidden md:block absolute top-12 left-28 w-72 rounded-2xl bg-white border border-slate-200 shadow-xl p-4 text-left z-50"
+                className="hidden md:block absolute top-12 left-32 w-72 rounded-2xl bg-white border border-slate-200 shadow-xl p-4 text-left z-50"
               >
                 <div className="flex items-start justify-between gap-2">
                   <div>
-                    <p className="text-[11px] font-semibold uppercase tracking-wider text-[#D4A12A]">
+                    <p className="text-[11px] font-semibold uppercase tracking-wider text-[#2563EB]">
                       Dehradun Advisory Desk
                     </p>
-                    <p className="text-sm font-semibold text-[#0B1528] mt-0.5">
+                    <p className="text-sm font-semibold text-[#071636] mt-0.5">
                       Help Express Financial Services
                     </p>
                   </div>
@@ -132,7 +126,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                       setLocationOpen(false);
                       onOpenConsult('Dehradun Branch Visit / Callback');
                     }}
-                    className="font-semibold text-[#0B4D35] hover:underline cursor-pointer"
+                    className="font-semibold text-[#0A46A3] hover:underline cursor-pointer"
                   >
                     Book Visit →
                   </button>
@@ -145,7 +139,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         {/* Center Clean Pill Nav */}
         <nav
           aria-label="Primary"
-          className="hidden lg:flex items-center gap-1 rounded-full bg-white/90 border border-slate-200/80 shadow-[0_6px_24px_rgba(11,21,40,0.05)] px-2 py-1.5 relative"
+          className="hidden lg:flex items-center gap-1 rounded-full bg-white/95 border border-slate-200/80 shadow-[0_6px_24px_rgba(7,22,54,0.06)] px-2 py-1.5 relative"
         >
           {NAV_ITEMS.map((item) => {
             const isActive = activeNav === item.id;
@@ -161,7 +155,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                     type="button"
                     onClick={() => handleLinkClick(item.id, item.href)}
                     className={`relative px-4 py-1.5 text-[13.5px] font-medium rounded-full transition-colors flex items-center gap-1 cursor-pointer ${
-                      isActive ? 'text-[#0B1528]' : 'text-slate-600 hover:text-[#0B1528]'
+                      isActive ? 'text-[#071636]' : 'text-slate-600 hover:text-[#0A46A3]'
                     }`}
                   >
                     <span>{item.label}</span>
@@ -172,8 +166,8 @@ export const Navbar: React.FC<NavbarProps> = ({
                     />
                     {isActive && (
                       <motion.span
-                        layoutId="nav-gold-underline"
-                        className="absolute bottom-0.5 left-4 right-4 h-[2px] rounded-full bg-[#D4A12A]"
+                        layoutId="nav-cobalt-underline"
+                        className="absolute bottom-0.5 left-4 right-4 h-[2px] rounded-full bg-[#0A46A3]"
                       />
                     )}
                   </button>
@@ -196,10 +190,10 @@ export const Navbar: React.FC<NavbarProps> = ({
                                 setLoansOpen(false);
                                 onSelectLoanProduct(chapter.id);
                               }}
-                              className="w-full text-left px-3.5 py-2.5 rounded-xl hover:bg-[#EEF4FD] transition-colors flex items-center justify-between group cursor-pointer"
+                              className="w-full text-left px-3.5 py-2.5 rounded-xl hover:bg-[#EFF6FF] transition-colors flex items-center justify-between group cursor-pointer"
                             >
                               <div>
-                                <p className="text-[13.5px] font-semibold text-[#0B1528] group-hover:text-[#0B4D35]">
+                                <p className="text-[13.5px] font-semibold text-[#071636] group-hover:text-[#0A46A3]">
                                   {chapter.titleLine1} {chapter.titleLine2}
                                 </p>
                                 <p className="text-[11.5px] text-slate-500 line-clamp-1">
@@ -228,14 +222,14 @@ export const Navbar: React.FC<NavbarProps> = ({
                   handleLinkClick(item.id, item.href);
                 }}
                 className={`relative px-4 py-1.5 text-[13.5px] font-medium rounded-full transition-colors ${
-                  isActive ? 'text-[#0B1528]' : 'text-slate-600 hover:text-[#0B1528]'
+                  isActive ? 'text-[#071636]' : 'text-slate-600 hover:text-[#0A46A3]'
                 }`}
               >
                 {item.label}
                 {isActive && (
                   <motion.span
-                    layoutId="nav-gold-underline"
-                    className="absolute bottom-0.5 left-4 right-4 h-[2px] rounded-full bg-[#D4A12A]"
+                    layoutId="nav-cobalt-underline"
+                    className="absolute bottom-0.5 left-4 right-4 h-[2px] rounded-full bg-[#0A46A3]"
                   />
                 )}
               </a>
@@ -248,7 +242,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           <button
             type="button"
             onClick={() => onOpenConsult('Talk to an Expert')}
-            className="hidden sm:inline-flex items-center gap-2 rounded-full bg-[#0B4D35] hover:bg-[#073826] text-white text-[13.5px] font-medium px-5 py-2.5 shadow-[0_8px_20px_rgba(11,77,53,0.18)] transition-all duration-200 hover:-translate-y-0.5 cursor-pointer group"
+            className="hidden sm:inline-flex items-center gap-2 rounded-full bg-[#0A46A3] hover:bg-[#07357D] text-white text-[13.5px] font-medium px-5 py-2.5 shadow-[0_10px_24px_rgba(10,70,163,0.25)] transition-all duration-200 hover:-translate-y-0.5 cursor-pointer group"
           >
             <span>Talk to an Expert</span>
             <ArrowRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5" />
@@ -258,7 +252,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             type="button"
             aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
             onClick={() => setMobileMenuOpen((prev) => !prev)}
-            className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full bg-white/95 border border-slate-200 text-slate-800 cursor-pointer shadow-xs"
+            className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full bg-white/95 border border-slate-200 text-[#071636] cursor-pointer shadow-xs"
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
@@ -285,7 +279,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   }}
                   className={`text-[15px] font-medium py-2.5 px-3 rounded-xl transition-colors ${
                     activeNav === item.id
-                      ? 'bg-[#EEF4FD] text-[#0B4D35] font-semibold'
+                      ? 'bg-[#EFF6FF] text-[#0A46A3] font-semibold'
                       : 'text-slate-700 hover:bg-slate-50'
                   }`}
                 >
@@ -293,7 +287,6 @@ export const Navbar: React.FC<NavbarProps> = ({
                 </a>
               ))}
 
-              {/* Quick Loan Presets in Mobile Menu */}
               <div className="pt-3 mt-2 border-t border-slate-100">
                 <p className="text-[10.5px] font-bold uppercase tracking-wider text-slate-400 px-3 mb-2">
                   Quick Loan Desks
@@ -307,7 +300,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                         setMobileMenuOpen(false);
                         onSelectLoanProduct(ch.id);
                       }}
-                      className="text-left px-3 py-2 rounded-xl bg-[#F6F9FE] border border-[#DCE5F2] text-xs font-semibold text-[#0B1528]"
+                      className="text-left px-3 py-2 rounded-xl bg-[#F6F9FE] border border-[#DCE5F2] text-xs font-semibold text-[#071636]"
                     >
                       {ch.titleLine1} {ch.titleLine2}
                     </button>
@@ -317,7 +310,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
               <div className="pt-4 mt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3 px-2">
                 <span className="inline-flex items-center gap-1.5 text-xs text-slate-500">
-                  <MapPin className="w-3.5 h-3.5 text-[#0B4D35]" />
+                  <MapPin className="w-3.5 h-3.5 text-[#0A46A3]" />
                   Selaqui, Dehradun
                 </span>
                 <button
@@ -326,7 +319,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                     setMobileMenuOpen(false);
                     onOpenConsult('Talk to an Expert');
                   }}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-[#0B4D35] text-white text-xs font-semibold px-4 py-2.5"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[#0A46A3] text-white text-xs font-semibold px-4 py-2.5"
                 >
                   <Phone className="w-3.5 h-3.5" />
                   Talk to an Expert

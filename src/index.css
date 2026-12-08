@@ -5,9 +5,9 @@
   --font-editorial: "Cormorant Garamond", "Playfair Display", Georgia, serif;
   --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
   --color-ink: #0B1528;
-  --color-emerald-deep: #0B4D35;
-  --color-emerald-dark: #073826;
-  --color-gold-accent: #D4A12A;
+  --color-cobalt-brand: #0A46A3;
+  --color-sapphire-deep: #071636;
+  --color-tech-blue: #2563EB;
 }
 
 @layer base {
@@ -26,7 +26,7 @@
   }
 }
 
-/* Precision thin 2D range slider */
+/* Precision thin 2D range slider (Cobalt Luxury Tech) */
 input[type="range"].he-slider {
   -webkit-appearance: none;
   appearance: none;
@@ -43,9 +43,9 @@ input[type="range"].he-slider::-webkit-slider-thumb {
   width: 14px;
   height: 14px;
   border-radius: 9999px;
-  background: #0B4D35;
+  background: #0A46A3;
   border: 2px solid #ffffff;
-  box-shadow: 0 2px 6px rgba(11, 77, 53, 0.35);
+  box-shadow: 0 2px 8px rgba(10, 70, 163, 0.4);
   transition: transform 0.15s ease;
 }
 
@@ -57,9 +57,9 @@ input[type="range"].he-slider::-moz-range-thumb {
   width: 14px;
   height: 14px;
   border-radius: 9999px;
-  background: #0B4D35;
+  background: #0A46A3;
   border: 2px solid #ffffff;
-  box-shadow: 0 2px 6px rgba(11, 77, 53, 0.35);
+  box-shadow: 0 2px 8px rgba(10, 70, 163, 0.4);
 }
 
 /* Smooth infinite marquee animation */
@@ -82,11 +82,11 @@ input[type="range"].he-slider::-moz-range-thumb {
   animation-play-state: paused;
 }
 
-/* Soft atmospheric background mesh matching the Figma sky/mist palette */
+/* Luminous cool-sapphire & ice atmospheric canvas */
 .bg-ice-atmosphere {
   background:
-    radial-gradient(60% 55% at 12% 18%, rgba(206, 224, 250, 0.65) 0%, rgba(206, 224, 250, 0) 70%),
-    radial-gradient(50% 50% at 88% 22%, rgba(214, 227, 252, 0.55) 0%, rgba(214, 227, 252, 0) 70%),
-    radial-gradient(55% 50% at 75% 85%, rgba(226, 224, 250, 0.45) 0%, rgba(226, 224, 250, 0) 70%),
-    linear-gradient(180deg, #F6F9FE 0%, #EEF4FD 50%, #F4F7FC 100%);
+    radial-gradient(60% 55% at 12% 18%, rgba(203, 222, 252, 0.68) 0%, rgba(203, 222, 252, 0) 70%),
+    radial-gradient(50% 50% at 88% 22%, rgba(212, 226, 254, 0.58) 0%, rgba(212, 226, 254, 0) 70%),
+    radial-gradient(55% 50% at 75% 85%, rgba(218, 229, 252, 0.48) 0%, rgba(218, 229, 252, 0) 70%),
+    linear-gradient(180deg, #F7FAFF 0%, #EEF4FD 50%, #F4F8FF 100%);
 }

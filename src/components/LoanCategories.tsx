@@ -26,17 +26,18 @@ const SHORT_PILL_LABEL: Record<string, string> = {
 };
 
 /**
- * Subtle 2D architectural line-art watermark per loan vertical.
+ * Subtle 2D architectural line-art watermark in Cobalt & Electric Sapphire.
  */
 const ChapterBlueprintMotif: React.FC<{ id: string }> = ({ id }) => {
-  const stroke = 'rgba(11, 77, 53, 0.08)';
+  const stroke = 'rgba(10, 70, 163, 0.085)';
+  const accent = 'rgba(37, 99, 235, 0.18)';
   switch (id) {
     case 'personal-loan':
       return (
         <svg viewBox="0 0 200 200" fill="none" className="w-44 h-44">
           <circle cx="115" cy="115" r="70" stroke={stroke} strokeWidth="1.2" />
           <circle cx="92" cy="92" r="46" stroke={stroke} strokeWidth="1.2" />
-          <circle cx="132" cy="132" r="24" stroke="rgba(212, 161, 42, 0.22)" strokeWidth="1.2" />
+          <circle cx="132" cy="132" r="24" stroke={accent} strokeWidth="1.2" />
         </svg>
       );
     case 'business-loan':
@@ -45,7 +46,7 @@ const ChapterBlueprintMotif: React.FC<{ id: string }> = ({ id }) => {
           <rect x="30" y="122" width="28" height="54" stroke={stroke} strokeWidth="1.2" />
           <rect x="74" y="88" width="28" height="88" stroke={stroke} strokeWidth="1.2" />
           <rect x="118" y="48" width="28" height="128" stroke={stroke} strokeWidth="1.2" />
-          <path d="M24 104 L88 64 L156 26" stroke="rgba(212, 161, 42, 0.25)" strokeWidth="1.2" strokeDasharray="4 4" />
+          <path d="M24 104 L88 64 L156 26" stroke={accent} strokeWidth="1.2" strokeDasharray="4 4" />
         </svg>
       );
     case 'home-loan':
@@ -53,7 +54,7 @@ const ChapterBlueprintMotif: React.FC<{ id: string }> = ({ id }) => {
         <svg viewBox="0 0 200 200" fill="none" className="w-44 h-44">
           <path d="M26 102 L102 36 L178 102" stroke={stroke} strokeWidth="1.2" />
           <rect x="46" y="102" width="112" height="76" stroke={stroke} strokeWidth="1.2" />
-          <rect x="86" y="132" width="32" height="46" stroke="rgba(212, 161, 42, 0.25)" strokeWidth="1.2" />
+          <rect x="86" y="132" width="32" height="46" stroke={accent} strokeWidth="1.2" />
           <line x1="16" y1="178" x2="186" y2="178" stroke={stroke} strokeWidth="1.2" />
         </svg>
       );
@@ -61,7 +62,7 @@ const ChapterBlueprintMotif: React.FC<{ id: string }> = ({ id }) => {
       return (
         <svg viewBox="0 0 200 200" fill="none" className="w-44 h-44">
           <polygon points="100,28 170,68 100,108 30,68" stroke={stroke} strokeWidth="1.2" />
-          <polygon points="100,60 170,100 100,140 30,100" stroke="rgba(212, 161, 42, 0.24)" strokeWidth="1.2" />
+          <polygon points="100,60 170,100 100,140 30,100" stroke={accent} strokeWidth="1.2" />
           <polygon points="100,92 170,132 100,172 30,132" stroke={stroke} strokeWidth="1.2" />
         </svg>
       );
@@ -109,7 +110,7 @@ export const LoanCategories: React.FC<LoanCategoriesProps> = ({
         aria-hidden="true"
         className="pointer-events-none select-none hidden lg:flex items-center justify-center absolute inset-x-0 top-16 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_18%,black_82%,transparent)]"
       >
-        <span className="font-serif uppercase tracking-[-0.03em] text-[13vw] leading-none bg-gradient-to-b from-[#163454]/[0.05] via-[#264D73]/[0.02] to-transparent bg-clip-text text-transparent whitespace-nowrap">
+        <span className="font-serif uppercase tracking-[-0.03em] text-[13vw] leading-none bg-gradient-to-b from-[#0A46A3]/[0.055] via-[#2563EB]/[0.02] to-transparent bg-clip-text text-transparent whitespace-nowrap">
           Portfolio
         </span>
       </div>
@@ -127,7 +128,7 @@ export const LoanCategories: React.FC<LoanCategoriesProps> = ({
             <span
               aria-hidden="true"
               className="hidden sm:block pointer-events-none select-none absolute left-[2px] top-[2px] font-serif text-[38px] sm:text-[58px] lg:text-[72px] leading-[0.98] tracking-[-0.035em] font-medium text-transparent"
-              style={{ WebkitTextStroke: '1px rgba(11, 77, 53, 0.14)' }}
+              style={{ WebkitTextStroke: '1px rgba(10, 70, 163, 0.14)' }}
             >
               A Loan for
             </span>
@@ -137,11 +138,11 @@ export const LoanCategories: React.FC<LoanCategoriesProps> = ({
                 whileInView={{ y: '0%' }}
                 viewport={{ once: true, amount: 0.4 }}
                 transition={{ duration: 0.8, ease: EASE_OUT_EXPO }}
-                className="font-serif text-[38px] sm:text-[58px] lg:text-[72px] leading-[0.98] tracking-[-0.035em] font-medium bg-gradient-to-br from-[#071121] via-[#102A43] to-[#0B4D35] bg-clip-text text-transparent pb-1"
+                className="font-serif text-[38px] sm:text-[58px] lg:text-[72px] leading-[0.98] tracking-[-0.035em] font-medium bg-gradient-to-br from-[#071636] via-[#0B2D6E] to-[#0A46A3] bg-clip-text text-transparent pb-1"
               >
                 A Loan for{' '}
-                <span className="font-editorial italic text-[#0B4D35] font-semibold relative inline-block">
-                  every chapter<span className="text-[#D4A12A]">.</span>
+                <span className="font-editorial italic text-[#0A46A3] font-semibold relative inline-block">
+                  every chapter<span className="text-[#2563EB]">.</span>
                   <svg
                     viewBox="0 0 220 12"
                     fill="none"
@@ -150,7 +151,7 @@ export const LoanCategories: React.FC<LoanCategoriesProps> = ({
                   >
                     <path
                       d="M4 8.5C64 2.5 148 2.5 214 7.5"
-                      stroke="#D4A12A"
+                      stroke="#2563EB"
                       strokeWidth="2"
                       strokeLinecap="round"
                     />
@@ -177,7 +178,7 @@ export const LoanCategories: React.FC<LoanCategoriesProps> = ({
                 onClick={() => setSelectedId(chapter.id)}
                 className={`px-4 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer border ${
                   isActive
-                    ? 'bg-[#0B1528] border-[#0B1528] text-white shadow-sm'
+                    ? 'bg-[#071636] border-[#071636] text-white shadow-sm'
                     : 'bg-white border-[#D4DFEF] text-slate-700'
                 }`}
               >
@@ -189,7 +190,7 @@ export const LoanCategories: React.FC<LoanCategoriesProps> = ({
 
         {/* MAIN ASYMMETRIC LIGHT EDITORIAL WORKSPACE */}
         <div className="mt-6 lg:mt-12 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
-          {/* LEFT: Clean Interactive Architectural Chapter Ledger (Desktop) */}
+          {/* LEFT: Clean Interactive Architectural Chapter Ledger */}
           <div className="hidden lg:flex lg:col-span-5 flex-col justify-between divide-y divide-[#D4DFEF] border-y border-[#D4DFEF]">
             {LOAN_CHAPTERS.map((chapter) => {
               const isActive = activeId === chapter.id;
@@ -200,14 +201,13 @@ export const LoanCategories: React.FC<LoanCategoriesProps> = ({
                   onMouseEnter={() => setSelectedId(chapter.id)}
                   onClick={() => setSelectedId(chapter.id)}
                   className={`group relative w-full text-left py-6 px-5 transition-all duration-200 cursor-pointer flex items-center justify-between gap-4 ${
-                    isActive ? 'bg-white/90' : 'hover:bg-white/50'
+                    isActive ? 'bg-white/95' : 'hover:bg-white/55'
                   }`}
                 >
-                  {/* Animated Gold Active Rail */}
                   {isActive && (
                     <motion.span
                       layoutId="chapter-active-bar"
-                      className="absolute left-0 top-3 bottom-3 w-[3px] rounded-full bg-[#D4A12A]"
+                      className="absolute left-0 top-3 bottom-3 w-[3px] rounded-full bg-[#0A46A3]"
                     />
                   )}
 
@@ -215,7 +215,7 @@ export const LoanCategories: React.FC<LoanCategoriesProps> = ({
                     <span
                       className={`font-serif text-[26px] leading-none tabular-nums transition-colors ${
                         isActive
-                          ? 'text-[#0B4D35] font-semibold'
+                          ? 'text-[#0A46A3] font-semibold'
                           : 'text-[#BCC9DF] group-hover:text-slate-500'
                       }`}
                     >
@@ -225,8 +225,8 @@ export const LoanCategories: React.FC<LoanCategoriesProps> = ({
                       <h3
                         className={`font-serif text-[26px] leading-tight tracking-[-0.015em] transition-colors ${
                           isActive
-                            ? 'text-[#0B1528] font-semibold'
-                            : 'text-slate-600 group-hover:text-[#0B1528]'
+                            ? 'text-[#071636] font-semibold'
+                            : 'text-slate-600 group-hover:text-[#071636]'
                         }`}
                       >
                         {chapter.titleLine1} {chapter.titleLine2}
@@ -241,7 +241,7 @@ export const LoanCategories: React.FC<LoanCategoriesProps> = ({
                     <span
                       className={`text-[11.5px] font-semibold tabular-nums px-2.5 py-1 rounded-full transition-colors ${
                         isActive
-                          ? 'bg-[#E8F3EE] text-[#0B4D35]'
+                          ? 'bg-[#EFF6FF] text-[#0A46A3]'
                           : 'bg-white/80 text-slate-500 border border-[#E2EAF6]'
                       }`}
                     >
@@ -250,7 +250,7 @@ export const LoanCategories: React.FC<LoanCategoriesProps> = ({
                     <ArrowRight
                       className={`w-4 h-4 transition-all duration-200 ${
                         isActive
-                          ? 'text-[#0B4D35] translate-x-0.5'
+                          ? 'text-[#0A46A3] translate-x-0.5'
                           : 'text-slate-300 group-hover:text-slate-600'
                       }`}
                     />
@@ -269,12 +269,12 @@ export const LoanCategories: React.FC<LoanCategoriesProps> = ({
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -8 }}
                 transition={{ duration: 0.28, ease: EASE_OUT_EXPO }}
-                className="relative h-full rounded-[26px] bg-white border border-[#D4DFEF] shadow-[0_24px_65px_-14px_rgba(11,21,40,0.08)] p-6 sm:p-10 flex flex-col justify-between overflow-hidden"
+                className="relative h-full rounded-[26px] bg-white border border-[#D4DFEF] shadow-[0_24px_65px_-14px_rgba(7,22,54,0.09)] p-6 sm:p-10 flex flex-col justify-between overflow-hidden"
               >
-                {/* Gold Corner Registration Accent */}
+                {/* Cobalt-to-Sapphire Tech Accent Rule */}
                 <span
                   aria-hidden="true"
-                  className="absolute top-0 left-8 right-8 h-[2px] bg-gradient-to-r from-[#0B4D35] via-[#D4A12A] to-transparent"
+                  className="absolute top-0 left-8 right-8 h-[2px] bg-gradient-to-r from-[#0A46A3] via-[#3B82F6] to-transparent"
                 />
 
                 {/* 2D Architectural Blueprint Watermark */}
@@ -286,17 +286,15 @@ export const LoanCategories: React.FC<LoanCategoriesProps> = ({
                 </div>
 
                 <div className="relative z-10">
-                  {/* Top Chapter Metadata */}
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#C99A2E]">
+                    <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#2563EB]">
                       Chapter {activeChapter.number} · {activeChapter.turnaround} Sanction
                     </span>
                   </div>
 
-                  {/* Serif Title + Editorial Description */}
-                  <h3 className="mt-3 font-serif text-[34px] sm:text-[44px] leading-[1.02] tracking-[-0.025em] text-[#0B1528] font-medium">
+                  <h3 className="mt-3 font-serif text-[34px] sm:text-[44px] leading-[1.02] tracking-[-0.025em] text-[#071636] font-medium">
                     {activeChapter.titleLine1}{' '}
-                    <span className="font-editorial italic text-[#0B4D35] font-semibold">
+                    <span className="font-editorial italic text-[#0A46A3] font-semibold">
                       {activeChapter.titleLine2}
                     </span>
                   </h3>
@@ -306,12 +304,12 @@ export const LoanCategories: React.FC<LoanCategoriesProps> = ({
                   </p>
 
                   {/* 3-Column Crisp Light Metrics Strip */}
-                  <div className="mt-7 grid grid-cols-1 sm:grid-cols-3 gap-4 rounded-2xl bg-[#F6F9FE] border border-[#E2EAF6] p-4 sm:p-5">
+                  <div className="mt-7 grid grid-cols-1 sm:grid-cols-3 gap-4 rounded-2xl bg-[#F5F8FF] border border-[#E2EAF7] p-4 sm:p-5">
                     <div>
                       <p className="text-[10.5px] font-semibold uppercase tracking-wider text-slate-500">
                         Starting ROI
                       </p>
-                      <p className="mt-1 font-serif text-[26px] font-semibold text-[#0B4D35] tabular-nums leading-none">
+                      <p className="mt-1 font-serif text-[26px] font-semibold text-[#0A46A3] tabular-nums leading-none">
                         {activeChapter.startingRate}
                         <span className="font-sans text-xs font-normal text-slate-500">
                           {' '}
@@ -324,7 +322,7 @@ export const LoanCategories: React.FC<LoanCategoriesProps> = ({
                       <p className="text-[10.5px] font-semibold uppercase tracking-wider text-slate-500">
                         Max Funding
                       </p>
-                      <p className="mt-1 font-serif text-[26px] font-semibold text-[#0B1528] tabular-nums leading-none">
+                      <p className="mt-1 font-serif text-[26px] font-semibold text-[#071636] tabular-nums leading-none">
                         {activeChapter.maxFunding}
                       </p>
                     </div>
@@ -333,7 +331,7 @@ export const LoanCategories: React.FC<LoanCategoriesProps> = ({
                       <p className="text-[10.5px] font-semibold uppercase tracking-wider text-slate-500">
                         Avg. Sanction
                       </p>
-                      <p className="mt-1 font-serif text-[26px] font-semibold text-[#9A7113] tabular-nums leading-none">
+                      <p className="mt-1 font-serif text-[26px] font-semibold text-[#2563EB] tabular-nums leading-none">
                         {activeChapter.turnaround}
                       </p>
                     </div>
@@ -347,7 +345,7 @@ export const LoanCategories: React.FC<LoanCategoriesProps> = ({
                           key={item}
                           className="flex items-start gap-2.5 text-[13.5px] text-slate-700"
                         >
-                          <span className="w-4 h-4 rounded-full bg-[#E8F3EE] text-[#0B4D35] flex items-center justify-center shrink-0 mt-0.5">
+                          <span className="w-4 h-4 rounded-full bg-[#EFF6FF] text-[#0A46A3] flex items-center justify-center shrink-0 mt-0.5">
                             <Check className="w-2.5 h-2.5 stroke-[2.6]" />
                           </span>
                           <span>{item}</span>
@@ -363,7 +361,7 @@ export const LoanCategories: React.FC<LoanCategoriesProps> = ({
                         {(CHAPTER_PARTNERS[activeChapter.id] ?? []).map((bank) => (
                           <span
                             key={bank}
-                            className="px-2.5 py-1 rounded-full bg-[#F6F9FE] border border-[#DCE5F2] text-[11.5px] font-semibold text-[#0B1528]"
+                            className="px-2.5 py-1 rounded-full bg-[#F5F8FF] border border-[#DCE5F5] text-[11.5px] font-semibold text-[#071636]"
                           >
                             {bank}
                           </span>
@@ -379,7 +377,7 @@ export const LoanCategories: React.FC<LoanCategoriesProps> = ({
                     <button
                       type="button"
                       onClick={() => onSimulateProduct(activeChapter)}
-                      className="inline-flex items-center gap-2.5 rounded-full bg-[#0B4D35] hover:bg-[#073826] text-white text-[13.5px] font-medium px-6 py-3 shadow-[0_12px_26px_rgba(11,77,53,0.2)] transition-all duration-200 hover:-translate-y-0.5 cursor-pointer group overflow-hidden"
+                      className="inline-flex items-center gap-2.5 rounded-full bg-[#0A46A3] hover:bg-[#07357D] text-white text-[13.5px] font-medium px-6 py-3 shadow-[0_12px_26px_rgba(10,70,163,0.24)] transition-all duration-200 hover:-translate-y-0.5 cursor-pointer group overflow-hidden"
                     >
                       <span>Simulate EMI</span>
                       <span className="relative w-4 h-4 overflow-hidden inline-flex items-center justify-center">
@@ -391,7 +389,7 @@ export const LoanCategories: React.FC<LoanCategoriesProps> = ({
                     <button
                       type="button"
                       onClick={() => onConsultProduct(activeChapter)}
-                      className="inline-flex items-center rounded-full border border-[#CBD6EA] bg-white hover:border-[#0B4D35] text-[#0B1528] text-[13.5px] font-semibold px-5 py-3 transition-colors cursor-pointer"
+                      className="inline-flex items-center rounded-full border border-[#CBD6EA] bg-white hover:border-[#0A46A3] text-[#071636] text-[13.5px] font-semibold px-5 py-3 transition-colors cursor-pointer"
                     >
                       Check Eligibility
                     </button>
@@ -413,12 +411,12 @@ export const LoanCategories: React.FC<LoanCategoriesProps> = ({
               key={pillar.numeral}
               className="md:px-8 first:md:pl-0 last:md:pr-0 flex items-start gap-3.5"
             >
-              <span className="font-serif italic text-[18px] text-[#C99A2E] leading-none mt-1">
+              <span className="font-serif italic text-[18px] text-[#2563EB] leading-none mt-1">
                 {pillar.numeral}
               </span>
               <div className="flex-1">
-                <div className="flex items-center gap-2 text-[#0B1528] font-semibold text-[14.5px]">
-                  <span className="text-[#0B4D35]">{pillar.icon}</span>
+                <div className="flex items-center gap-2 text-[#071636] font-semibold text-[14.5px]">
+                  <span className="text-[#0A46A3]">{pillar.icon}</span>
                   <span>{pillar.title}</span>
                 </div>
                 <p className="mt-1 text-[13px] text-slate-600 leading-relaxed">

@@ -61,12 +61,10 @@ export const FullCalculatorSection: React.FC<FullCalculatorSectionProps> = ({
   const ratePercent = ((annualRate - 8) / (20 - 8)) * 100;
   const tenurePercent = ((tenureYears - 1) / (30 - 1)) * 100;
 
-  // SVG Ring metrics for Deep Emerald Output Stage
   const ringRadius = 42;
   const ringCircumference = 2 * Math.PI * ringRadius;
   const principalDash = (emi.principalPercentage / 100) * ringCircumference;
 
-  // Dynamic 2D Amortization Payoff Curve (shows higher rate = slower early principal drop)
   const curveBulgeY = Math.min(28, Math.max(6, Math.round((annualRate - 7) * 1.45)));
   const payoffPath = `M 8 10 Q 150 ${curveBulgeY}, 292 62`;
   const payoffArea = `${payoffPath} L 292 68 L 8 68 Z`;
@@ -81,7 +79,7 @@ export const FullCalculatorSection: React.FC<FullCalculatorSectionProps> = ({
         aria-hidden="true"
         className="pointer-events-none select-none hidden lg:flex items-center justify-center absolute inset-x-0 top-16 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_18%,black_82%,transparent)]"
       >
-        <span className="font-serif uppercase tracking-[-0.03em] text-[13vw] leading-none bg-gradient-to-b from-[#163454]/[0.05] via-[#264D73]/[0.02] to-transparent bg-clip-text text-transparent whitespace-nowrap">
+        <span className="font-serif uppercase tracking-[-0.03em] text-[13vw] leading-none bg-gradient-to-b from-[#0A46A3]/[0.055] via-[#2563EB]/[0.02] to-transparent bg-clip-text text-transparent whitespace-nowrap">
           Clarity
         </span>
       </div>
@@ -97,7 +95,7 @@ export const FullCalculatorSection: React.FC<FullCalculatorSectionProps> = ({
         <circle cx="400" cy="400" r="280" stroke="#D9E3F4" strokeWidth="1" strokeDasharray="4 8" />
       </svg>
 
-      <div className="relative z-10 max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12">
+      <div className="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12">
         {/* Top Architectural Index Rule */}
         <div className="flex items-center justify-between border-b border-slate-900/10 pb-3 text-[10.5px] font-semibold uppercase tracking-[0.22em] text-slate-500">
           <span>03 / Precision EMI Planner</span>
@@ -108,11 +106,10 @@ export const FullCalculatorSection: React.FC<FullCalculatorSectionProps> = ({
           {/* LEFT EDITORIAL COLUMN */}
           <div className="lg:col-span-5">
             <div className="relative">
-              {/* Ghost Architectural Stroke Layer */}
               <span
                 aria-hidden="true"
                 className="hidden sm:block pointer-events-none select-none absolute left-[2px] top-[2px] font-serif text-[40px] sm:text-[56px] xl:text-[66px] leading-[0.98] tracking-[-0.035em] font-medium text-transparent"
-                style={{ WebkitTextStroke: '1px rgba(11, 77, 53, 0.14)' }}
+                style={{ WebkitTextStroke: '1px rgba(10, 70, 163, 0.14)' }}
               >
                 Smarter loans,
               </span>
@@ -123,7 +120,7 @@ export const FullCalculatorSection: React.FC<FullCalculatorSectionProps> = ({
                   whileInView={{ y: '0%' }}
                   viewport={{ once: true, amount: 0.3 }}
                   transition={{ duration: 0.8, ease: EASE_OUT_EXPO }}
-                  className="font-serif text-[40px] sm:text-[56px] xl:text-[66px] leading-[0.98] tracking-[-0.035em] font-medium bg-gradient-to-br from-[#071121] via-[#102A43] to-[#0B4D35] bg-clip-text text-transparent pb-1"
+                  className="font-serif text-[40px] sm:text-[56px] xl:text-[66px] leading-[0.98] tracking-[-0.035em] font-medium bg-gradient-to-br from-[#071636] via-[#0B2D6E] to-[#0A46A3] bg-clip-text text-transparent pb-1"
                 >
                   Smarter loans,
                 </motion.h2>
@@ -135,19 +132,19 @@ export const FullCalculatorSection: React.FC<FullCalculatorSectionProps> = ({
                   whileInView={{ y: '0%' }}
                   viewport={{ once: true, amount: 0.3 }}
                   transition={{ duration: 0.85, ease: EASE_OUT_EXPO, delay: 0.08 }}
-                  className="font-editorial italic text-[38px] sm:text-[54px] xl:text-[64px] leading-[1.02] text-[#0B4D35] font-semibold"
+                  className="font-editorial italic text-[38px] sm:text-[54px] xl:text-[64px] leading-[1.02] text-[#0A46A3] font-semibold"
                 >
-                  better decisions<span className="text-[#D4A12A]">.</span>
+                  better decisions<span className="text-[#2563EB]">.</span>
                 </motion.p>
                 <svg
                   viewBox="0 0 240 12"
                   fill="none"
-                  className="w-56 sm:w-64 h-3 mt-0.5"
+                  className="w-52 sm:w-64 h-3 mt-0.5"
                   aria-hidden="true"
                 >
                   <path
                     d="M4 8.5C70 2.5 162 2.5 234 7.5"
-                    stroke="#D4A12A"
+                    stroke="#2563EB"
                     strokeWidth="2"
                     strokeLinecap="round"
                   />
@@ -171,8 +168,8 @@ export const FullCalculatorSection: React.FC<FullCalculatorSectionProps> = ({
                     onClick={() => onSelectProduct(ch.id)}
                     className={`px-3.5 py-1.5 rounded-full text-[12px] font-semibold transition-all cursor-pointer border ${
                       active
-                        ? 'bg-[#073121] border-[#073121] text-white shadow-sm'
-                        : 'bg-white border-[#D4DFEF] text-slate-600 hover:border-[#0B4D35]/40 hover:text-[#0B1528]'
+                        ? 'bg-[#071636] border-[#071636] text-white shadow-sm'
+                        : 'bg-white border-[#D4DFEF] text-slate-600 hover:border-[#0A46A3]/45 hover:text-[#071636]'
                     }`}
                   >
                     {ch.titleLine1} {ch.titleLine2}
@@ -182,12 +179,12 @@ export const FullCalculatorSection: React.FC<FullCalculatorSectionProps> = ({
             </div>
 
             {/* Crisp Architectural Summary Strip */}
-            <div className="mt-7 grid grid-cols-3 gap-3 rounded-2xl bg-white/95 border border-[#D4DFEF] p-4 shadow-[0_12px_32px_rgba(11,21,40,0.04)]">
+            <div className="mt-7 grid grid-cols-3 gap-3 rounded-2xl bg-white/95 border border-[#D4DFEF] p-4 shadow-[0_12px_32px_rgba(7,22,54,0.05)]">
               <div>
                 <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
                   Principal
                 </p>
-                <p className="mt-0.5 font-serif text-[20px] font-semibold text-[#0B1528] tabular-nums">
+                <p className="mt-0.5 font-serif text-[20px] font-semibold text-[#071636] tabular-nums">
                   {formatCompactINR(clampedAmount)}
                 </p>
               </div>
@@ -195,7 +192,7 @@ export const FullCalculatorSection: React.FC<FullCalculatorSectionProps> = ({
                 <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
                   Total Interest
                 </p>
-                <p className="mt-0.5 font-serif text-[20px] font-semibold text-[#9A7113] tabular-nums">
+                <p className="mt-0.5 font-serif text-[20px] font-semibold text-[#2563EB] tabular-nums">
                   {formatCompactINR(emi.totalInterest)}
                 </p>
               </div>
@@ -203,7 +200,7 @@ export const FullCalculatorSection: React.FC<FullCalculatorSectionProps> = ({
                 <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
                   Total Outflow
                 </p>
-                <p className="mt-0.5 font-serif text-[20px] font-semibold text-[#0B4D35] tabular-nums">
+                <p className="mt-0.5 font-serif text-[20px] font-semibold text-[#0A46A3] tabular-nums">
                   {formatCompactINR(emi.totalPayment)}
                 </p>
               </div>
@@ -213,7 +210,7 @@ export const FullCalculatorSection: React.FC<FullCalculatorSectionProps> = ({
             <button
               type="button"
               onClick={onTalkToExpert}
-              className="mt-7 inline-flex items-center gap-2.5 rounded-full bg-[#0B4D35] hover:bg-[#073826] text-white text-[14px] font-medium px-6 py-3.5 shadow-[0_14px_30px_rgba(11,77,53,0.22)] transition-all duration-200 hover:-translate-y-0.5 cursor-pointer group overflow-hidden"
+              className="mt-7 inline-flex items-center gap-2.5 rounded-full bg-[#0A46A3] hover:bg-[#07357D] text-white text-[14px] font-medium px-6 py-3.5 shadow-[0_14px_30px_rgba(10,70,163,0.25)] transition-all duration-200 hover:-translate-y-0.5 cursor-pointer group overflow-hidden"
             >
               <span>Lock This Plan with an Expert</span>
               <span className="relative w-4 h-4 overflow-hidden inline-flex items-center justify-center">
@@ -223,20 +220,20 @@ export const FullCalculatorSection: React.FC<FullCalculatorSectionProps> = ({
             </button>
           </div>
 
-          {/* RIGHT COLUMN: Two-Tone High-Contrast Precision Instrument */}
+          {/* RIGHT COLUMN: Two-Tone Midnight Sapphire & Pure-White Instrument */}
           <div className="lg:col-span-7">
             <motion.div
               initial={{ opacity: 0, y: 22 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.65, ease: EASE_OUT_EXPO }}
-              className="relative rounded-[26px] overflow-hidden border border-[#0B4D35]/15 shadow-[0_32px_80px_-14px_rgba(11,21,40,0.16)] bg-white"
+              className="relative rounded-[26px] overflow-hidden border border-[#0A46A3]/18 shadow-[0_32px_80px_-14px_rgba(7,22,54,0.18)] bg-white"
             >
-              {/* TOP DEEP FOREST EMERALD OUTPUT STAGE */}
-              <div className="bg-[#073121] text-white px-6 sm:px-9 py-7 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+              {/* TOP MIDNIGHT SAPPHIRE OUTPUT STAGE */}
+              <div className="bg-gradient-to-br from-[#071636] via-[#0A2558] to-[#0A46A3] text-white px-6 sm:px-9 py-7 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
                 <div>
-                  <div className="flex items-center gap-2.5 text-[10.5px] font-bold uppercase tracking-[0.2em] text-[#E6C36A]">
-                    <span className="w-5 h-px bg-[#E6C36A]" />
+                  <div className="flex items-center gap-2.5 text-[10.5px] font-bold uppercase tracking-[0.2em] text-[#7DD3FC]">
+                    <span className="w-5 h-px bg-[#7DD3FC]" />
                     <span>Estimated Monthly Instalment</span>
                   </div>
 
@@ -244,10 +241,10 @@ export const FullCalculatorSection: React.FC<FullCalculatorSectionProps> = ({
                     <span className="font-serif text-[38px] sm:text-[54px] font-semibold text-white tracking-tight tabular-nums leading-none">
                       {formatINR(emi.monthlyEmi)}
                     </span>
-                    <span className="text-xs sm:text-sm text-emerald-200/80 font-medium">/ month</span>
+                    <span className="text-xs sm:text-sm text-blue-200/80 font-medium">/ month</span>
                   </div>
 
-                  <p className="mt-2 text-[12.5px] text-emerald-100/80 tabular-nums">
+                  <p className="mt-2 text-[12.5px] text-blue-100/80 tabular-nums">
                     Total repayment:{' '}
                     <span className="font-semibold text-white">
                       {formatINR(emi.totalPayment)}
@@ -257,7 +254,7 @@ export const FullCalculatorSection: React.FC<FullCalculatorSectionProps> = ({
                 </div>
 
                 {/* High-Contrast Principal vs Interest SVG Ring */}
-                <div className="flex items-center gap-4 bg-black/20 border border-white/10 rounded-2xl px-4 py-3 self-start sm:self-auto">
+                <div className="flex items-center gap-4 bg-black/25 border border-white/15 rounded-2xl px-4 py-3 self-start sm:self-auto">
                   <div className="relative w-20 h-20 flex items-center justify-center shrink-0">
                     <svg className="w-20 h-20 -rotate-90" viewBox="0 0 100 100">
                       <circle
@@ -265,7 +262,7 @@ export const FullCalculatorSection: React.FC<FullCalculatorSectionProps> = ({
                         cy="50"
                         r={ringRadius}
                         fill="none"
-                        stroke="#D4A12A"
+                        stroke="#38BDF8"
                         strokeWidth="8"
                       />
                       <circle
@@ -273,7 +270,7 @@ export const FullCalculatorSection: React.FC<FullCalculatorSectionProps> = ({
                         cy="50"
                         r={ringRadius}
                         fill="none"
-                        stroke="#34D399"
+                        stroke="#FFFFFF"
                         strokeWidth="8"
                         strokeDasharray={`${principalDash} ${ringCircumference}`}
                         strokeLinecap="round"
@@ -286,16 +283,16 @@ export const FullCalculatorSection: React.FC<FullCalculatorSectionProps> = ({
 
                   <div className="space-y-1.5 text-[11.5px] tabular-nums">
                     <div className="flex items-center gap-2">
-                      <span className="w-2 h-2 rounded-full bg-emerald-400" />
-                      <span className="text-emerald-100/80">Principal</span>
+                      <span className="w-2 h-2 rounded-full bg-white" />
+                      <span className="text-blue-100/80">Principal</span>
                       <span className="font-semibold text-white ml-auto">
                         {emi.principalPercentage}%
                       </span>
                     </div>
                     <div className="flex items-center gap-2">
-                      <span className="w-2 h-2 rounded-full bg-[#D4A12A]" />
-                      <span className="text-emerald-100/80">Interest</span>
-                      <span className="font-semibold text-[#F3D17A] ml-auto">
+                      <span className="w-2 h-2 rounded-full bg-[#38BDF8]" />
+                      <span className="text-blue-100/80">Interest</span>
+                      <span className="font-semibold text-[#7DD3FC] ml-auto">
                         {emi.interestPercentage}%
                       </span>
                     </div>
@@ -305,7 +302,7 @@ export const FullCalculatorSection: React.FC<FullCalculatorSectionProps> = ({
 
               {/* BOTTOM SOLID WHITE CALIBRATION DECK */}
               <div className="px-6 sm:px-9 py-7 space-y-6 bg-white">
-                {/* 1. Loan Amount Slider + Scale Ticks */}
+                {/* Loan Amount Slider + Scale Ticks */}
                 <div>
                   <div className="flex items-baseline justify-between">
                     <label
@@ -314,7 +311,7 @@ export const FullCalculatorSection: React.FC<FullCalculatorSectionProps> = ({
                     >
                       Loan Amount
                     </label>
-                    <span className="font-serif text-[22px] font-semibold text-[#0B1528] tabular-nums">
+                    <span className="font-serif text-[22px] font-semibold text-[#071636] tabular-nums">
                       {formatINR(clampedAmount)}
                     </span>
                   </div>
@@ -327,7 +324,7 @@ export const FullCalculatorSection: React.FC<FullCalculatorSectionProps> = ({
                     value={clampedAmount}
                     onChange={(e) => onAmountChange(Number(e.target.value))}
                     style={{
-                      background: `linear-gradient(to right, #073121 0%, #073121 ${amountPercent}%, #CBD5E1 ${amountPercent}%, #CBD5E1 100%)`,
+                      background: `linear-gradient(to right, #0A46A3 0%, #0A46A3 ${amountPercent}%, #CBD5E1 ${amountPercent}%, #CBD5E1 100%)`,
                     }}
                     className="he-slider mt-2.5"
                   />
@@ -339,8 +336,8 @@ export const FullCalculatorSection: React.FC<FullCalculatorSectionProps> = ({
                         onClick={() => onAmountChange(t.value)}
                         className="flex flex-col items-center group cursor-pointer"
                       >
-                        <span className="w-px h-1.5 bg-slate-300 group-hover:bg-[#073121]" />
-                        <span className="text-[10px] font-semibold text-slate-400 group-hover:text-[#0B1528] tabular-nums mt-0.5">
+                        <span className="w-px h-1.5 bg-slate-300 group-hover:bg-[#0A46A3]" />
+                        <span className="text-[10px] font-semibold text-slate-400 group-hover:text-[#071636] tabular-nums mt-0.5">
                           {t.label}
                         </span>
                       </button>
@@ -348,7 +345,7 @@ export const FullCalculatorSection: React.FC<FullCalculatorSectionProps> = ({
                   </div>
                 </div>
 
-                {/* 2. Interest Rate + Tenure Side-by-Side on Desktop */}
+                {/* Interest Rate + Tenure */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                   <div>
                     <div className="flex items-baseline justify-between">
@@ -358,7 +355,7 @@ export const FullCalculatorSection: React.FC<FullCalculatorSectionProps> = ({
                       >
                         Interest Rate
                       </label>
-                      <span className="font-serif text-[20px] font-semibold text-[#0B4D35] tabular-nums">
+                      <span className="font-serif text-[20px] font-semibold text-[#0A46A3] tabular-nums">
                         {annualRate.toFixed(1).replace(/\.0$/, '')}% p.a.
                       </span>
                     </div>
@@ -371,7 +368,7 @@ export const FullCalculatorSection: React.FC<FullCalculatorSectionProps> = ({
                       value={annualRate}
                       onChange={(e) => onRateChange(Number(e.target.value))}
                       style={{
-                        background: `linear-gradient(to right, #D4A12A 0%, #D4A12A ${ratePercent}%, #CBD5E1 ${ratePercent}%, #CBD5E1 100%)`,
+                        background: `linear-gradient(to right, #2563EB 0%, #2563EB ${ratePercent}%, #CBD5E1 ${ratePercent}%, #CBD5E1 100%)`,
                       }}
                       className="he-slider mt-2.5"
                     />
@@ -383,8 +380,8 @@ export const FullCalculatorSection: React.FC<FullCalculatorSectionProps> = ({
                           onClick={() => onRateChange(t.value)}
                           className="flex flex-col items-center group cursor-pointer"
                         >
-                          <span className="w-px h-1.5 bg-slate-300 group-hover:bg-[#D4A12A]" />
-                          <span className="text-[10px] font-semibold text-slate-400 group-hover:text-[#0B1528] tabular-nums mt-0.5">
+                          <span className="w-px h-1.5 bg-slate-300 group-hover:bg-[#2563EB]" />
+                          <span className="text-[10px] font-semibold text-slate-400 group-hover:text-[#071636] tabular-nums mt-0.5">
                             {t.label}
                           </span>
                         </button>
@@ -400,7 +397,7 @@ export const FullCalculatorSection: React.FC<FullCalculatorSectionProps> = ({
                       >
                         Loan Tenure
                       </label>
-                      <span className="font-serif text-[20px] font-semibold text-[#0B1528] tabular-nums">
+                      <span className="font-serif text-[20px] font-semibold text-[#071636] tabular-nums">
                         {tenureYears} {tenureYears === 1 ? 'yr' : 'yrs'}
                       </span>
                     </div>
@@ -413,7 +410,7 @@ export const FullCalculatorSection: React.FC<FullCalculatorSectionProps> = ({
                       value={tenureYears}
                       onChange={(e) => onTenureChange(Number(e.target.value) * 12)}
                       style={{
-                        background: `linear-gradient(to right, #073121 0%, #073121 ${tenurePercent}%, #CBD5E1 ${tenurePercent}%, #CBD5E1 100%)`,
+                        background: `linear-gradient(to right, #0A46A3 0%, #0A46A3 ${tenurePercent}%, #CBD5E1 ${tenurePercent}%, #CBD5E1 100%)`,
                       }}
                       className="he-slider mt-2.5"
                     />
@@ -425,8 +422,8 @@ export const FullCalculatorSection: React.FC<FullCalculatorSectionProps> = ({
                           onClick={() => onTenureChange(t.value * 12)}
                           className="flex flex-col items-center group cursor-pointer"
                         >
-                          <span className="w-px h-1.5 bg-slate-300 group-hover:bg-[#073121]" />
-                          <span className="text-[10px] font-semibold text-slate-400 group-hover:text-[#0B1528] tabular-nums mt-0.5">
+                          <span className="w-px h-1.5 bg-slate-300 group-hover:bg-[#0A46A3]" />
+                          <span className="text-[10px] font-semibold text-slate-400 group-hover:text-[#071636] tabular-nums mt-0.5">
                             {t.label}
                           </span>
                         </button>
@@ -435,11 +432,11 @@ export const FullCalculatorSection: React.FC<FullCalculatorSectionProps> = ({
                   </div>
                 </div>
 
-                {/* 3. Live Balance Payoff Curve Trajectory */}
-                <div className="rounded-2xl bg-[#F6F9FE] border border-[#DCE5F2] px-4 pt-3 pb-2.5">
+                {/* Live Balance Payoff Curve Trajectory */}
+                <div className="rounded-2xl bg-[#F5F8FF] border border-[#DCE5F5] px-4 pt-3 pb-2.5">
                   <div className="flex items-center justify-between text-[10.5px] font-semibold text-slate-500">
                     <span>Principal Balance Trajectory</span>
-                    <span className="text-[#0B4D35] tabular-nums">
+                    <span className="text-[#0A46A3] tabular-nums">
                       {formatCompactINR(clampedAmount)} → ₹0 in {tenureYears} yrs
                     </span>
                   </div>
@@ -451,20 +448,20 @@ export const FullCalculatorSection: React.FC<FullCalculatorSectionProps> = ({
                   >
                     <defs>
                       <linearGradient id="calc-payoff-fill" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="0%" stopColor="#0B4D35" stopOpacity="0.18" />
-                        <stop offset="100%" stopColor="#0B4D35" stopOpacity="0.01" />
+                        <stop offset="0%" stopColor="#2563EB" stopOpacity="0.22" />
+                        <stop offset="100%" stopColor="#2563EB" stopOpacity="0.01" />
                       </linearGradient>
                     </defs>
                     <path d={payoffArea} fill="url(#calc-payoff-fill)" />
                     <path
                       d={payoffPath}
                       fill="none"
-                      stroke="#073121"
+                      stroke="#0A46A3"
                       strokeWidth="2.2"
                       strokeLinecap="round"
                     />
-                    <circle cx="8" cy="10" r="3.5" fill="#D4A12A" />
-                    <circle cx="292" cy="62" r="3.5" fill="#073121" />
+                    <circle cx="8" cy="10" r="3.5" fill="#3B82F6" />
+                    <circle cx="292" cy="62" r="3.5" fill="#0A46A3" />
                   </svg>
                 </div>
 

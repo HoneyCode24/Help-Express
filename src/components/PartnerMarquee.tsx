@@ -116,8 +116,8 @@ export const PartnerMarquee: React.FC = () => {
       </div>
       <div className="max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 h-14 sm:h-16 flex items-center justify-between gap-4">
         <div className="shrink-0 pr-5 border-r border-slate-200 hidden sm:flex items-center gap-2">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#0B4D35]" />
-          <span className="text-[12px] font-semibold text-[#0B1528] tracking-tight whitespace-nowrap">
+          <span className="w-1.5 h-1.5 rounded-full bg-[#0A46A3]" />
+          <span className="text-[12px] font-semibold text-[#071636] tracking-tight whitespace-nowrap">
             Our Banking Partners
           </span>
         </div>
@@ -133,10 +133,10 @@ export const PartnerMarquee: React.FC = () => {
         <button
           type="button"
           onClick={scrollToNext}
-          className="shrink-0 pl-5 border-l border-slate-200 hidden md:inline-flex items-center gap-2.5 text-[12px] font-medium text-slate-600 hover:text-[#0B4D35] transition-colors cursor-pointer group"
+          className="shrink-0 pl-5 border-l border-slate-200 hidden md:inline-flex items-center gap-2.5 text-[12px] font-medium text-slate-600 hover:text-[#0A46A3] transition-colors cursor-pointer group"
         >
           <span>Scroll to explore</span>
-          <span className="w-7 h-7 rounded-full border border-slate-200 flex items-center justify-center group-hover:border-[#0B4D35] group-hover:bg-[#0B4D35] group-hover:text-white transition-all overflow-hidden relative">
+          <span className="w-7 h-7 rounded-full border border-slate-200 flex items-center justify-center group-hover:border-[#0A46A3] group-hover:bg-[#0A46A3] group-hover:text-white transition-all overflow-hidden relative">
             <ArrowDown className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-y-0.5" />
           </span>
         </button>
