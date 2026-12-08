@@ -1,6 +1,11 @@
-import React, { useState } from 'react';
-import { motion } from 'framer-motion';
-import { ArrowRight, CheckCircle2, MapPin } from 'lucide-react';
+import React, { useRef, useState } from 'react';
+import {
+  motion,
+  useMotionValueEvent,
+  useScroll,
+  useSpring,
+} from 'framer-motion';
+import { ArrowRight, Check, CheckCircle2, MapPin } from 'lucide-react';
 
 interface ProcessSectionProps {
   onOpenConsult: (topic?: string) => void;
@@ -44,7 +49,39 @@ const STEPS = [
 ];
 
 export const ProcessSection: React.FC<ProcessSectionProps> = ({ onOpenConsult }) => {
+  const timelineRef = useRef<HTMLDivElement>(null);
+  const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
   const [activeIndex, setActiveIndex] = useState<number>(0);
+
+  // Continuous scroll-linked spine progress across the 4 stages
+  const { scrollYProgress } = useScroll({
+    target: timelineRef,
+    offset: ['start 68%', 'end 68%'],
+  });
+
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 140,
+    damping: 26,
+    restDelta: 0.001,
+  });
+
+  useMotionValueEvent(scrollYProgress, 'change', (latest) => {
+    const nextIndex = Math.min(
+      STEPS.length - 1,
+      Math.max(0, Math.floor(latest * STEPS.length))
+    );
+    setActiveIndex(nextIndex);
+  });
+
+  const scrollToStep = (idx: number) => {
+    setActiveIndex(idx);
+    const targetEl = cardRefs.current[idx];
+    if (targetEl) {
+      targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  };
+
+  const activeStep = STEPS[activeIndex];
 
   return (
     <section
@@ -80,11 +117,11 @@ export const ProcessSection: React.FC<ProcessSectionProps> = ({ onOpenConsult })
         {/* Top Architectural Index Rule */}
         <div className="flex items-center justify-between border-b border-slate-900/10 pb-3 text-[10.5px] font-semibold uppercase tracking-[0.22em] text-slate-500">
           <span>04 / The Help Express Difference</span>
-          <span className="hidden sm:inline">Selaqui &amp; Dehradun Desk · Since 2018</span>
+          <span className="hidden sm:inline">Scroll-Synced Journey · Since 2018</span>
         </div>
 
         <div className="mt-12 grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-12 items-start">
-          {/* LEFT EDITORIAL COLUMN */}
+          {/* LEFT STICKY EDITORIAL COLUMN + LIVE SCROLL STAGE HUD */}
           <div className="lg:col-span-5 lg:sticky lg:top-28">
             <div className="relative">
               <span
@@ -137,14 +174,42 @@ export const ProcessSection: React.FC<ProcessSectionProps> = ({ onOpenConsult })
               </div>
             </div>
 
-            <div className="mt-6 flex items-stretch gap-3.5">
-              <span className="w-[2px] bg-[#2563EB] rounded-full shrink-0" />
-              <p className="text-[15.5px] text-slate-700 leading-relaxed max-w-sm">
-                Real people. Clear guidance. Support through every step.
+            {/* Live Scroll-Synced Active Stage HUD */}
+            <div className="mt-7 rounded-2xl bg-white/95 border border-[#D4DFEF] shadow-[0_14px_38px_rgba(7,22,54,0.06)] p-4.5 max-w-md">
+              <div className="flex items-center justify-between text-[10.5px] font-bold uppercase tracking-[0.16em]">
+                <span className="inline-flex items-center gap-2 text-[#0A46A3]">
+                  <span className="w-2 h-2 rounded-full bg-[#2563EB]" />
+                  Stage {activeStep.number} of 04
+                </span>
+                <span className="text-slate-400 tabular-nums">
+                  {Math.round(((activeIndex + 1) / STEPS.length) * 100)}% Complete
+                </span>
+              </div>
+
+              <p className="mt-2 font-serif text-[20px] font-semibold text-[#071636] leading-tight">
+                {activeStep.title}
               </p>
+              <p className="mt-1 text-[12.5px] text-slate-500">
+                {activeStep.deliverable}
+              </p>
+
+              {/* Step Quick-Jump Progress Pills */}
+              <div className="mt-3.5 grid grid-cols-4 gap-1.5">
+                {STEPS.map((s, idx) => (
+                  <button
+                    key={s.number}
+                    type="button"
+                    onClick={() => scrollToStep(idx)}
+                    aria-label={`Jump to stage ${s.number}`}
+                    className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
+                      idx <= activeIndex ? 'bg-[#0A46A3]' : 'bg-[#DCE5F5]'
+                    }`}
+                  />
+                ))}
+              </div>
             </div>
 
-            <div className="mt-8 flex flex-wrap items-center gap-5">
+            <div className="mt-7 flex flex-wrap items-center gap-5">
               <button
                 type="button"
                 onClick={() => onOpenConsult('Talk to Our Team')}
@@ -168,7 +233,7 @@ export const ProcessSection: React.FC<ProcessSectionProps> = ({ onOpenConsult })
             </div>
 
             {/* Compact Firm Heritage Strip */}
-            <div className="mt-10 pt-6 border-t border-slate-300/70 grid grid-cols-3 gap-4 max-w-md">
+            <div className="mt-9 pt-6 border-t border-slate-300/70 grid grid-cols-3 gap-4 max-w-md">
               <div>
                 <p className="font-serif text-[22px] sm:text-[24px] font-semibold text-[#071636] tabular-nums leading-none">
                   2018
@@ -190,67 +255,94 @@ export const ProcessSection: React.FC<ProcessSectionProps> = ({ onOpenConsult })
             </div>
           </div>
 
-          {/* RIGHT COLUMN: Interactive Vertical Stepped Journey Rail */}
+          {/* RIGHT COLUMN: Scroll-Driven Vertical Journey Rail */}
           <div className="lg:col-span-7">
-            <div className="relative pl-7 sm:pl-9 space-y-4">
-              {/* Vertical Architectural Progress Spine */}
+            <div ref={timelineRef} className="relative pl-8 sm:pl-10 space-y-6">
+              {/* Continuous Scroll-Linked Vertical Spine */}
               <div
                 aria-hidden="true"
-                className="absolute left-[9px] top-6 bottom-6 w-[2px] bg-[#D4DFEF]"
+                className="absolute left-[11px] top-8 bottom-8 w-[2px] bg-[#D4DFEF]"
               >
                 <motion.div
-                  className="w-full bg-[#0A46A3] origin-top"
-                  animate={{ height: `${((activeIndex + 1) / STEPS.length) * 100}%` }}
-                  transition={{ duration: 0.4, ease: EASE_OUT_EXPO }}
+                  style={{ scaleY: smoothProgress }}
+                  className="w-full h-full bg-gradient-to-b from-[#0A46A3] via-[#2563EB] to-[#38BDF8] origin-top"
                 />
               </div>
 
               {STEPS.map((step, idx) => {
                 const isActive = activeIndex === idx;
+                const isPassed = idx < activeIndex;
+
                 return (
-                  <div
+                  <motion.div
                     key={step.number}
-                    onMouseEnter={() => setActiveIndex(idx)}
-                    onClick={() => setActiveIndex(idx)}
+                    ref={(el) => {
+                      cardRefs.current[idx] = el;
+                    }}
+                    onClick={() => scrollToStep(idx)}
+                    initial={{ opacity: 0, y: 24 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.2 }}
+                    transition={{ duration: 0.55, ease: EASE_OUT_EXPO }}
                     role="button"
                     tabIndex={0}
                     onKeyDown={(e) => {
                       if (e.key === 'Enter' || e.key === ' ') {
                         e.preventDefault();
-                        setActiveIndex(idx);
+                        scrollToStep(idx);
                       }
                     }}
-                    className={`relative rounded-[22px] border p-5 sm:p-7 transition-all duration-300 cursor-pointer ${
+                    className={`relative rounded-[24px] border p-6 sm:p-8 transition-all duration-500 cursor-pointer overflow-hidden ${
                       isActive
-                        ? 'bg-gradient-to-br from-[#071636] to-[#0B2B6B] border-[#0A46A3] text-white shadow-[0_24px_55px_-12px_rgba(7,22,54,0.34)]'
-                        : 'bg-white/95 border-[#D4DFEF] text-[#071636] hover:border-[#0A46A3]/40 shadow-[0_8px_24px_rgba(7,22,54,0.03)]'
+                        ? 'bg-white border-[#0A46A3] shadow-[0_26px_65px_-14px_rgba(10,70,163,0.18)] scale-[1.01]'
+                        : isPassed
+                          ? 'bg-white/85 border-[#CBD8EE] opacity-85'
+                          : 'bg-white/65 border-[#DCE5F5] opacity-75 hover:opacity-100'
                     }`}
                   >
-                    {/* Spine Node Dot */}
+                    {/* Top Cobalt-to-Sky Active Accent Line */}
                     <span
                       aria-hidden="true"
-                      className={`absolute -left-[25px] sm:-left-[33px] top-7 sm:top-8 w-3.5 h-3.5 rounded-full border-2 transition-all duration-300 ${
-                        isActive
-                          ? 'bg-[#38BDF8] border-[#071636] scale-125'
-                          : idx < activeIndex
-                            ? 'bg-[#0A46A3] border-white'
-                            : 'bg-white border-[#B9C8DF]'
+                      className={`absolute top-0 inset-x-0 h-[3px] bg-gradient-to-r from-[#0A46A3] via-[#2563EB] to-[#38BDF8] transition-opacity duration-500 ${
+                        isActive ? 'opacity-100' : 'opacity-0'
                       }`}
                     />
+
+                    {/* Spine Node Dot (exact center x=12px) */}
+                    <span
+                      aria-hidden="true"
+                      className={`absolute -left-[30px] sm:-left-[38px] top-8 w-5 h-5 rounded-full flex items-center justify-center transition-all duration-300 ${
+                        isActive
+                          ? 'bg-[#0A46A3] ring-4 ring-[#DBEAFE] scale-110'
+                          : isPassed
+                            ? 'bg-[#0A46A3] text-white'
+                            : 'bg-white border-2 border-[#B9C8DF]'
+                      }`}
+                    >
+                      {isPassed ? (
+                        <Check className="w-3 h-3 text-white stroke-[2.8]" />
+                      ) : isActive ? (
+                        <span className="w-2 h-2 rounded-full bg-white" />
+                      ) : null}
+                    </span>
 
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex items-center gap-3">
                         <span
-                          className={`font-serif text-[28px] sm:text-[30px] leading-none tabular-nums ${
-                            isActive ? 'text-[#7DD3FC]' : 'text-[#BCC9DF]'
+                          className={`font-serif text-[32px] sm:text-[36px] leading-none tabular-nums transition-colors duration-300 ${
+                            isActive
+                              ? 'text-[#0A46A3] font-semibold'
+                              : isPassed
+                                ? 'text-[#071636]'
+                                : 'text-[#BCC9DF]'
                           }`}
                         >
                           {step.number}
                         </span>
                         <span
-                          className={`text-[10px] sm:text-[10.5px] font-bold uppercase tracking-[0.14em] px-2.5 py-1 rounded-full ${
+                          className={`text-[10px] sm:text-[10.5px] font-bold uppercase tracking-[0.14em] px-2.5 py-1 rounded-full transition-colors ${
                             isActive
-                              ? 'bg-white/10 text-[#BAE6FD] border border-[#60A5FA]/35'
+                              ? 'bg-[#071636] text-white'
                               : 'bg-[#EFF6FF] text-[#0A46A3]'
                           }`}
                         >
@@ -259,41 +351,33 @@ export const ProcessSection: React.FC<ProcessSectionProps> = ({ onOpenConsult })
                       </div>
 
                       <span
-                        className={`inline-flex items-center gap-1.5 text-[11px] sm:text-[11.5px] font-medium ${
-                          isActive ? 'text-blue-100' : 'text-slate-500'
+                        className={`inline-flex items-center gap-1.5 text-[11px] sm:text-[11.5px] font-medium transition-colors ${
+                          isActive ? 'text-[#0A46A3] font-semibold' : 'text-slate-500'
                         }`}
                       >
                         <CheckCircle2
                           className={`w-3.5 h-3.5 shrink-0 ${
-                            isActive ? 'text-[#38BDF8]' : 'text-[#0A46A3]'
+                            isActive ? 'text-[#2563EB]' : 'text-[#0A46A3]/70'
                           }`}
                         />
                         {step.deliverable}
                       </span>
                     </div>
 
-                    <h3
-                      className={`mt-3 font-serif text-[23px] sm:text-[28px] font-medium leading-snug ${
-                        isActive ? 'text-white' : 'text-[#071636]'
-                      }`}
-                    >
+                    <h3 className="mt-4 font-serif text-[24px] sm:text-[30px] font-medium leading-snug text-[#071636]">
                       {step.title}
                     </h3>
 
-                    <p
-                      className={`mt-2 text-[13.5px] sm:text-[14px] leading-relaxed ${
-                        isActive ? 'text-blue-100/85' : 'text-slate-600'
-                      }`}
-                    >
+                    <p className="mt-2 text-[14px] sm:text-[14.5px] leading-relaxed text-slate-600">
                       {step.detail}
                     </p>
-                  </div>
+                  </motion.div>
                 );
               })}
             </div>
 
             {/* Bottom Lockup */}
-            <div className="mt-10 pt-4 border-l-2 border-[#2563EB] pl-4 sm:ml-9">
+            <div className="mt-10 pt-4 border-l-2 border-[#2563EB] pl-4 sm:ml-10">
               <p className="font-serif text-[15px] sm:text-[15.5px] font-medium text-[#071636]">
                 Personal <span className="text-[#2563EB] mx-1">•</span> Business{' '}
                 <span className="text-[#2563EB] mx-1">•</span> Home{' '}
