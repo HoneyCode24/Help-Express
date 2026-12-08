@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-editorial: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --color-ink: #0B1528;
+  --color-emerald-deep: #0B4D35;
+  --color-emerald-dark: #073826;
+  --color-gold-accent: #D4A12A;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: #0B1528;
+    background-color: #FFFFFF;
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Precision thin 2D range slider */
+input[type="range"].he-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  border-radius: 999px;
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"].he-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: #0B4D35;
+  border: 2px solid #ffffff;
+  box-shadow: 0 2px 6px rgba(11, 77, 53, 0.35);
+  transition: transform 0.15s ease;
+}
+
+input[type="range"].he-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.18);
+}
+
+input[type="range"].he-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: #0B4D35;
+  border: 2px solid #ffffff;
+  box-shadow: 0 2px 6px rgba(11, 77, 53, 0.35);
+}
+
+/* Smooth infinite marquee animation */
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 36s linear infinite;
+}
+
+.marquee-wrapper:hover .animate-marquee {
+  animation-play-state: paused;
+}
+
+/* Soft atmospheric background mesh matching the Figma sky/mist palette */
+.bg-ice-atmosphere {
+  background:
+    radial-gradient(60% 55% at 12% 18%, rgba(206, 224, 250, 0.65) 0%, rgba(206, 224, 250, 0) 70%),
+    radial-gradient(50% 50% at 88% 22%, rgba(214, 227, 252, 0.55) 0%, rgba(214, 227, 252, 0) 70%),
+    radial-gradient(55% 50% at 75% 85%, rgba(226, 224, 250, 0.45) 0%, rgba(226, 224, 250, 0) 70%),
+    linear-gradient(180deg, #F6F9FE 0%, #EEF4FD 50%, #F4F7FC 100%);
+}
